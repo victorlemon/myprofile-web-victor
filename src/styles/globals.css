@@ -728,3 +728,106 @@
     transition: none;
   }
 }
+
+/* Hydrangea decoration + phone mockup animations. */
+@keyframes hg-sway {
+  from {
+    transform: rotate(-1.2deg);
+  }
+  to {
+    transform: rotate(1.4deg);
+  }
+}
+
+.hg-sway {
+  transform-box: fill-box;
+  transform-origin: 50% 100%;
+  animation: hg-sway 11s ease-in-out infinite alternate;
+}
+
+@keyframes hg-bloom-in {
+  from {
+    opacity: 0;
+    transform: scale(0.35);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.hg-floret {
+  opacity: 0;
+  transform-box: fill-box;
+  transform-origin: 50% 50%;
+  animation: hg-bloom-in 0.95s cubic-bezier(0.23, 1, 0.32, 1) both;
+}
+
+@keyframes hg-petal-fall {
+  0% {
+    opacity: 0;
+    transform: translate(0, -14px) rotate(0deg);
+  }
+  12% {
+    opacity: 0.9;
+  }
+  80% {
+    opacity: 0.7;
+  }
+  100% {
+    opacity: 0;
+    transform: translate(-42px, 96px) rotate(210deg);
+  }
+}
+
+.hg-petal {
+  opacity: 0;
+  transform-box: fill-box;
+  transform-origin: 50% 50%;
+  animation: hg-petal-fall 10s linear infinite;
+}
+
+@keyframes phone-float {
+  from {
+    transform: translateY(0);
+  }
+  to {
+    transform: translateY(-9px);
+  }
+}
+
+.phone-float {
+  animation: phone-float 7s ease-in-out infinite alternate;
+}
+
+@keyframes phone-glare {
+  from {
+    background-position: 100% 0;
+  }
+  to {
+    background-position: 0 0;
+  }
+}
+
+.phone-glare {
+  background: linear-gradient(
+    115deg,
+    transparent 32%,
+    rgb(255 255 255 / 0.09) 45%,
+    rgb(255 255 255 / 0.015) 53%,
+    transparent 62%
+  );
+  background-size: 300% 100%;
+  animation: phone-glare 8s ease-in-out infinite alternate;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hg-sway,
+  .hg-floret,
+  .hg-petal,
+  .phone-float,
+  .phone-glare {
+    animation: none;
+    opacity: 1;
+  }
+}

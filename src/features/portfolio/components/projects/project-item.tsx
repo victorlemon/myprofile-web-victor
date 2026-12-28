@@ -27,6 +27,7 @@ import {
 import { Markdown } from "@/components/markdown"
 
 import type { Project } from "../../types/projects"
+import { PortfolioShowcase } from "./portfolio-showcase"
 import { ProjectTitle } from "./project-title"
 import { SpinShowcase } from "./spin-showcase"
 
@@ -49,6 +50,16 @@ export function ProjectItem({
         title={project.title}
         summary={project.summary}
         href={project.link}
+      />
+    )
+  }
+
+  if (project.id === "victor-portfolio") {
+    return (
+      <PortfolioShowcase
+        title={project.title}
+        summary={project.summary}
+        skills={project.skills}
       />
     )
   }

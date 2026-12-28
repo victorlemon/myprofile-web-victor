@@ -1,0 +1,357 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="dark" />
+    <title>Victor · Mobile</title>
+    <style>
+      :root {
+        font-size: calc(100vw / 15);
+        color-scheme: dark;
+        --bg: #0c0f16;
+        --line: rgba(255, 255, 255, 0.1);
+        --muted: rgba(255, 255, 255, 0.52);
+        --faint: rgba(255, 255, 255, 0.34);
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      html,
+      body {
+        height: 100%;
+        margin: 0;
+      }
+
+      body {
+        overflow: hidden;
+        color: #fff;
+        background: radial-gradient(
+            circle at 22% 0%,
+            rgba(76, 106, 190, 0.2),
+            transparent 42%
+          ),
+          var(--bg);
+        font-family:
+          ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont,
+          "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+        font-size: 0.82rem;
+        line-height: 1.5;
+        -webkit-font-smoothing: antialiased;
+      }
+
+      .screen {
+        display: flex;
+        flex-direction: column;
+        height: 100vh;
+        padding: 0 1.15rem;
+      }
+
+      .status {
+        position: relative;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding-top: 0.85rem;
+        font-size: 0.68rem;
+        font-weight: 600;
+        color: rgba(255, 255, 255, 0.78);
+        letter-spacing: 0.02em;
+      }
+
+      .island {
+        position: absolute;
+        top: 0.46rem;
+        left: 50%;
+        width: 5.2rem;
+        height: 1.45rem;
+        transform: translateX(-50%);
+        background: #000;
+        border-radius: 999px;
+      }
+
+      .status-icons {
+        display: flex;
+        align-items: center;
+        gap: 0.25rem;
+      }
+
+      .status-icons i {
+        display: block;
+        width: 0.8rem;
+        height: 0.42rem;
+        border: 1px solid rgba(255, 255, 255, 0.5);
+        border-radius: 1px;
+      }
+
+      .status-icons i:nth-child(3) {
+        width: 1.05rem;
+        height: 0.55rem;
+        border-color: rgba(255, 255, 255, 0.5);
+        background: rgba(255, 255, 255, 0.72);
+      }
+
+      .nav {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding-top: 0.7rem;
+      }
+
+      .brand {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.42rem;
+        font-size: 1.08rem;
+        font-weight: 600;
+        letter-spacing: -0.03em;
+      }
+
+      .brand-mark {
+        display: grid;
+        width: 1.75rem;
+        height: 1.75rem;
+        place-items: center;
+        border-radius: 50%;
+        background: rgba(255, 255, 255, 0.1);
+        font-size: 0.68rem;
+      }
+
+      .menu {
+        display: flex;
+        flex-direction: column;
+        gap: 0.22rem;
+      }
+
+      .menu i {
+        display: block;
+        width: 1.2rem;
+        height: 1px;
+        background: rgba(255, 255, 255, 0.6);
+      }
+
+      .hero {
+        display: flex;
+        align-items: center;
+        gap: 0.85rem;
+        margin-top: 0.75rem;
+      }
+
+      .avatar {
+        width: 3.4rem;
+        height: 3.4rem;
+        border-radius: 50%;
+        background: #fff;
+        object-fit: cover;
+        flex: none;
+      }
+
+      .eyebrow {
+        margin: 0;
+        color: rgba(255, 255, 255, 0.4);
+        font-family: ui-monospace, monospace;
+        font-size: 0.58rem;
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+      }
+
+      h1 {
+        margin: 0.12rem 0 0;
+        font-size: 1.95rem;
+        font-weight: 600;
+        line-height: 1.05;
+        letter-spacing: -0.045em;
+      }
+
+      h2 {
+        margin: 0;
+        font-size: 0.74rem;
+        font-weight: 500;
+      }
+
+      .bio {
+        margin: 0.7rem 0 0;
+        color: var(--muted);
+        font-size: 0.79rem;
+        line-height: 1.55;
+      }
+
+      .cards {
+        display: grid;
+        gap: 0.5rem;
+        margin-top: 0.9rem;
+      }
+
+      .card {
+        padding: 0.62rem 0.68rem;
+        border: 1px solid var(--line);
+        border-radius: 0.9rem;
+        background: rgba(255, 255, 255, 0.04);
+      }
+
+      .card--project {
+        display: flex;
+        align-items: center;
+        gap: 0.65rem;
+      }
+
+      .thumb {
+        width: 3.1rem;
+        height: 3.1rem;
+        border-radius: 0.6rem;
+        object-fit: cover;
+        flex: none;
+      }
+
+      .card p {
+        margin: 0.25rem 0 0;
+        color: var(--faint);
+        font-size: 0.6rem;
+      }
+
+      .blog {
+        margin-top: 0.9rem;
+      }
+
+      .section-head {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        color: var(--faint);
+        font-family: ui-monospace, monospace;
+        font-size: 0.55rem;
+        letter-spacing: 0.15em;
+        text-transform: uppercase;
+      }
+
+      .post {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 0.6rem;
+        margin-top: 0.45rem;
+        padding-top: 0.45rem;
+        border-top: 1px solid var(--line);
+        color: rgba(255, 255, 255, 0.64);
+        font-size: 0.7rem;
+      }
+
+      .post-title {
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+      }
+
+      .date {
+        flex: none;
+        color: var(--faint);
+        font-family: ui-monospace, monospace;
+        font-size: 0.55rem;
+      }
+
+      .bottom-nav {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        margin-top: auto;
+        padding: 0.7rem 0 0.4rem;
+        border-top: 1px solid var(--line);
+        color: var(--faint);
+        font-family: ui-monospace, monospace;
+        font-size: 0.56rem;
+      }
+
+      .bottom-nav .active {
+        color: #fff;
+      }
+
+      .home-bar {
+        width: 5rem;
+        height: 0.2rem;
+        margin: 0 auto 0.55rem;
+        border-radius: 999px;
+        background: rgba(255, 255, 255, 0.65);
+      }
+    </style>
+  </head>
+  <body>
+    <main class="screen">
+      <div class="status">
+        <span id="clock">9:41</span>
+        <span class="island"></span>
+        <span class="status-icons"><i></i><i></i><i></i></span>
+      </div>
+
+      <header class="nav">
+        <span class="brand">
+          <span class="brand-mark">V</span>
+          Victor
+        </span>
+        <span class="menu" aria-hidden="true"><i></i><i></i></span>
+      </header>
+
+      <section class="hero">
+        <img class="avatar" src="/images/victor-avatar.svg" alt="" />
+        <div>
+          <p class="eyebrow">IT 运维 · 前端开发</p>
+          <h1>Victor</h1>
+        </div>
+      </section>
+
+      <p class="bio">
+        做 IT 服务器运维、桌面运维，也写前端。这里放游戏项目、开发记录和一些平时的发现。
+      </p>
+
+      <section class="cards">
+        <article class="card card--project">
+          <img class="thumb" src="/games/spin/cover.webp" alt="" />
+          <div>
+            <h2>旋风乒乓</h2>
+            <p>Three.js · WebRTC · Canvas</p>
+          </div>
+        </article>
+        <article class="card">
+          <h2>Victor 的个人网站</h2>
+          <p>Next.js · React · Tailwind CSS</p>
+        </article>
+      </section>
+
+      <section class="blog">
+        <div class="section-head"><span>Blog</span><span>02</span></div>
+        <div class="post">
+          <span class="post-title">让 Victor 的签名一笔一划写出来</span>
+          <span class="date">09.26</span>
+        </div>
+        <div class="post">
+          <span class="post-title">旋风乒乓手记：这一拍，早了多少？</span>
+          <span class="date">12.08</span>
+        </div>
+      </section>
+
+      <nav class="bottom-nav">
+        <span class="active">首页</span>
+        <span>博客</span>
+        <span>作品</span>
+        <span>关于</span>
+      </nav>
+      <div class="home-bar"></div>
+    </main>
+
+    <script>
+      function updateClock() {
+        const now = new Date()
+        document.getElementById("clock").textContent = now
+          .toLocaleTimeString("zh-CN", {
+            hour: "2-digit",
+            minute: "2-digit",
+            hour12: false,
+          })
+          .replace(/^24/, "00")
+      }
+      updateClock()
+      setInterval(updateClock, 15000)
+    </script>
+  </body>
+</html>
