@@ -4,19 +4,13 @@ import { Panel } from "../panel"
 import { GitHubContributionGraph } from "./graph"
 
 export async function GitHubContributions() {
-  const contributions = await getGitHubContributions()
-
-  // Requires a contributions API (`NEXT_PUBLIC_GITHUB_CONTRIBUTIONS_API_URL`).
-  // Without one, skip the section instead of rendering an empty graph.
-  if (contributions.length === 0) {
-    return null
-  }
-
+  const { source, contributions } = await getGitHubContributions()
   return (
     <Panel className="screen-line-top-border">
-      <h2 className="sr-only">GitHub contributions</h2>
-
-      <GitHubContributionGraph contributions={Promise.resolve(contributions)} />
+      <h2 className="sr-only">
+        {source === "github" ? "GitHub 贡献" : "博客更新"}
+      </h2>
+      <GitHubContributionGraph data={contributions} source={source} />
     </Panel>
   )
 }

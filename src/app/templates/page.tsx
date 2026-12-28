@@ -28,7 +28,7 @@ export default function TemplatesPage() {
           href="/"
           className="font-mono text-xs tracking-[0.18em] uppercase"
         >
-          Anx / Template library
+          Victor / Template library
         </Link>
         <span className="hidden font-mono text-[0.68rem] tracking-[0.16em] text-white/45 uppercase sm:inline">
           {TEMPLATES.length} templates · 2026

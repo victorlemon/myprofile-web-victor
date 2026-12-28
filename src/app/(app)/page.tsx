@@ -7,15 +7,14 @@ import { JSON_LD_ID } from "@/config/json-ld"
 import { JsonLdScript } from "@/lib/json-ld"
 import { absoluteUrl, cn } from "@/lib/utils"
 import { FloatingCarbonAds } from "@/components/floating-carbon-ads"
+import { getBlogPosts } from "@/features/doc/data/documents"
 import { Blog } from "@/features/portfolio/components/blog"
 import { Education } from "@/features/portfolio/components/education"
 import { Experiences } from "@/features/portfolio/components/experiences"
 import { GitHubContributions } from "@/features/portfolio/components/github-contributions"
+import { GitHubContributionFallback } from "@/features/portfolio/components/github-contributions/graph"
 import { Hello } from "@/features/portfolio/components/hello"
-import {
-  Insights,
-  InsightsSkeleton,
-} from "@/features/portfolio/components/insights"
+import { Insights } from "@/features/portfolio/components/insights"
 import { Overview } from "@/features/portfolio/components/overview"
 import { ProfileHeader } from "@/features/portfolio/components/profile-header"
 import { Projects } from "@/features/portfolio/components/projects"
@@ -25,7 +24,15 @@ import { Sponsors } from "@/features/portfolio/components/sponsors"
 import { SponsorsCarousel } from "@/features/portfolio/components/sponsors-carousel"
 import { TechStack } from "@/features/portfolio/components/tech-stack"
 import { Testimonials } from "@/features/portfolio/components/testimonials"
+import { EDUCATION } from "@/features/portfolio/data/education"
+import { EXPERIENCES } from "@/features/portfolio/data/experiences"
+import { PROJECTS } from "@/features/portfolio/data/projects"
+import { RECOGNITION } from "@/features/portfolio/data/recognition"
+import { SOCIAL_LINKS } from "@/features/portfolio/data/social-links"
+import { TECH_STACK } from "@/features/portfolio/data/tech-stack"
 import { USER } from "@/features/portfolio/data/user"
+
+export const revalidate = 3600
 
 export const metadata: Metadata = {
   alternates: {
@@ -44,39 +51,56 @@ export default function HomePage() {
           <ProfileHeader />
           <Separator />
 
-          <SocialLinks />
+          {SOCIAL_LINKS.length > 0 && <SocialLinks />}
           <Overview />
-          <GitHubContributions />
+          <Suspense fallback={<GitHubContributionFallback />}>
+            <GitHubContributions />
+          </Suspense>
           <Separator />
-
           <Hello />
           <SponsorsCarousel />
           <Testimonials />
-          <Separator />
-
-          <Blog />
-          <Separator />
-
-          <TechStack />
-          <Separator />
-
-          <Experiences />
-          <Separator />
-
-          <Education />
-          <Separator />
-
-          <Projects />
-          <Separator />
-
-          <Recognition />
-          <Separator />
-
-          <Suspense fallback={<InsightsSkeleton />}>
-            <Insights />
-          </Suspense>
-          <Separator />
-
+          {PROJECTS.length > 0 && (
+            <>
+              <Separator />
+              <Projects />
+            </>
+          )}
+          {getBlogPosts().length > 0 && (
+            <>
+              <Separator />
+              <Blog />
+            </>
+          )}
+          {TECH_STACK.length > 0 && (
+            <>
+              <Separator />
+              <TechStack />
+            </>
+          )}
+          {EXPERIENCES.length > 0 && (
+            <>
+              <Separator />
+              <Experiences />
+            </>
+          )}
+          {EDUCATION.length > 0 && (
+            <>
+              <Separator />
+              <Education />
+            </>
+          )}
+          {RECOGNITION.length > 0 && (
+            <>
+              <Separator />
+              <Recognition />
+            </>
+          )}
+          {process.env.OPENPANEL_PROJECT_ID && (
+            <Suspense fallback={null}>
+              <Insights />
+            </Suspense>
+          )}
           <Sponsors />
         </div>
       </div>
@@ -89,7 +113,9 @@ function getProfilePageJsonLd(): WithContext<ProfilePage> {
     "@context": "https://schema.org",
     "@type": "ProfilePage",
     "@id": absoluteUrl("/"),
-    dateCreated: new Date(USER.dateCreated).toISOString(),
+    ...(USER.dateCreated && {
+      dateCreated: new Date(USER.dateCreated).toISOString(),
+    }),
     dateModified: new Date().toISOString(),
     // Reference the Person defined in the WebSite node (rendered globally in
     // the root layout) so both blocks resolve to the same entity.

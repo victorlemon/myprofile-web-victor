@@ -18,7 +18,7 @@ const nextConfig: NextConfig = {
   output: "standalone",
   typedRoutes: true,
   transpilePackages: ["next-mdx-remote"],
-  allowedDevOrigins: ["anx.localhost", "anx.local"],
+  allowedDevOrigins: ["victor.localhost", "victor.local"],
   devIndicators: false,
   experimental: {
     // Rewrite barrel imports to deep imports so a single icon doesn't pull the

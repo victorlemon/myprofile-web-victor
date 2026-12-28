@@ -100,17 +100,21 @@ export default function Page() {
           />
         ))}
 
-        <div className="flex justify-center py-4">
-          <Button
-            className="gap-2 border-none pr-2.5 pl-3"
-            size="sm"
-            nativeButton={false}
-            render={<a href={SPONSORSHIP_URL} target="_blank" rel="noopener" />}
-          >
-            Sponsor my work
-            <ArrowUpRightIcon />
-          </Button>
-        </div>
+        {SPONSORSHIP_URL && (
+          <div className="flex justify-center py-4">
+            <Button
+              className="gap-2 border-none pr-2.5 pl-3"
+              size="sm"
+              nativeButton={false}
+              render={
+                <a href={SPONSORSHIP_URL} target="_blank" rel="noopener" />
+              }
+            >
+              Sponsor my work
+              <ArrowUpRightIcon />
+            </Button>
+          </div>
+        )}
 
         <div className="screen-line-top h-4" />
       </div>

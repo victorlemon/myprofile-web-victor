@@ -11,8 +11,8 @@
 ## 起步
 
 ```bash
-git clone https://github.com/AnxForever/anx-portfolio.git
-cd anx-portfolio
+git clone https://github.com/victorlemon/myprofile-web-victor.git
+cd myprofile-web-victor
 pnpm install
 cp .env.example .env.local
 pnpm dev
@@ -24,7 +24,7 @@ pnpm dev
 
 ### 换一个本地域名（可选）
 
-默认走 `http://localhost:3000`。如果想让本地也跑在 `https://<名字>.localhost` 上 —— 好处是生成的绝对链接和线上一致 —— 需要装一个本地的 HTTPS 反代工具（例如 [portless](https://port1355.dev)），把 [portless.json](portless.json) 里的 `name` 和 `next.config.ts` 里 `allowedDevOrigins` 的域名改成同一个，然后让 `NEXT_PUBLIC_APP_URL` 指向它：
+默认走 `http://localhost:3000`。如果想让本地也跑在 `https://victor.localhost` 上 —— 好处是生成的绝对链接和线上一致 —— 需要装一个本地的 HTTPS 反代工具（例如 [portless](https://port1355.dev)），把 [portless.json](portless.json) 的 `name`、`next.config.ts` 里 `allowedDevOrigins` 的域名和 `NEXT_PUBLIC_APP_URL` 改成同一个：
 
 ```bash
 npm install -g portless
@@ -37,12 +37,12 @@ pnpm build
 NODE_ENV=production pnpm start
 ```
 
-部署目标是 **Vercel**。项目用了服务端能力（动态 OG 图、`.md` 内容协商重写、vCard、RSS），纯静态托管跑不了，所以不要走 GitHub Pages 那类只发静态文件的方案。
+可以部署到 Vercel，或任何能运行 Node.js 服务端的平台（`next.config.ts` 里开启了 `output: "standalone"`）。项目用了服务端能力（动态 OG 图、`.md` 内容协商重写、vCard、RSS），纯静态托管跑不了，所以不要走 GitHub Pages 那类只发静态文件的方案。
 
-上线前记得两处域名要对齐：
+上线前让部署环境里的 `NEXT_PUBLIC_APP_URL` 指向真实域名即可：
 
-- Vercel 项目设置里的 `NEXT_PUBLIC_APP_URL`
-- `src/config/site.ts` 里的 `SITE_DOMAIN`（正文绝对链接、JSON-LD、sitemap、OG 图都用它）
+- 部署平台的 `NEXT_PUBLIC_APP_URL`（正文绝对链接、JSON-LD、sitemap、OG 图都用它）
+- 如果换了域名，检查 `src/config/site.ts` 与 `.env.local` 是否一致
 
 ## 推代码之前
 

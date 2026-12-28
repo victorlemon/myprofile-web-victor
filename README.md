@@ -1,12 +1,10 @@
-# Anx 的个人网站
+# Victor 的个人网站
 
-个人网站。首页展示个人介绍、GitHub 贡献热力图与最近的内容入口，另有项目、文章、收藏、作品、经历等页面。
-
-> **尚未发布。** 部署到 Vercel 后在项目设置里加 `NEXT_PUBLIC_APP_URL`，并同步改掉 `src/config/site.ts` 里的 `SITE_DOMAIN`（正文的绝对链接、JSON-LD、sitemap、OG 图都从这两处取值）。
+个人网站，记录 IT 运维（服务器与桌面）、前端开发、游戏项目和一些笔记。首页展示个人介绍、项目、文章、技术栈与贡献热力图，另有博客、Now、书签、作品等页面。
 
 ## 技术栈
 
-- **Next.js 16**（App Router、Turbopack）
+- **Next.js 16**（App Router）
 - **React 19** + **TypeScript**（strict）
 - **Tailwind CSS v4** + **shadcn/ui**
 - **MDX** —— 文章与文档
@@ -21,7 +19,7 @@ cp .env.example .env.local   # 按需填写，见下
 pnpm dev
 ```
 
-打开 <https://anx.localhost>（`next.config.ts` 的 `allowedDevOrigins` 里配的就是这个域名，`.env.local` 的 `NEXT_PUBLIC_APP_URL` 也应指向它 —— 用裸端口会让生成的绝对链接对不上）。
+打开 <http://localhost:3000>，`.env.local` 里的 `NEXT_PUBLIC_APP_URL` 与它保持一致，生成的绝对链接（JSON-LD、sitemap、OG 图）才会对得上。Windows 上也可以直接运行 `start-victor.cmd`。
 
 常用命令：
 
@@ -34,22 +32,22 @@ pnpm lint           # ESLint
 pnpm format:write   # Prettier
 ```
 
-推代码前 CI 会跑 `lint` / `format:check` / `build` / `check-types`，本地先过一遍。
+推代码前 CI 会跑 `lint` / `format:check` / `test:run` / `build` / `check-types`，本地先过一遍。`pnpm build` 要排在 `pnpm check-types` 前面，原因见 [DEVELOPMENT.md](DEVELOPMENT.md)。
 
 ## 页面
 
-| 地址            | 内容                                                          |
-| --------------- | ------------------------------------------------------------- |
-| `/`             | 个人介绍、GitHub 贡献热力图、About、Blog、Education、Projects |
-| `/blog`         | 文章列表（含搜索）                                            |
-| `/blog/<slug>`  | 文章正文                                                      |
-| `/bookmarks`    | 收藏，按分类筛选                                              |
-| `/craft`        | 作品展示                                                      |
-| `/timeline`     | 时间线                                                        |
-| `/testimonials` | 评价                                                          |
-| `/sponsors`     | 赞助                                                          |
+| 地址            | 内容                                                       |
+| --------------- | ---------------------------------------------------------- |
+| `/`             | 个人介绍、项目、文章、技术栈、贡献热力图                     |
+| `/blog`         | 文章列表（含搜索）                                          |
+| `/blog/<slug>`  | 文章正文                                                    |
+| `/now`          | 最近在关注和做的事情                                        |
+| `/bookmarks`    | 收藏，按分类筛选                                            |
+| `/craft`        | 作品展示（列表为空时不显示内容）                            |
+| `/timeline`     | 时间线                                                      |
+| `/sponsors`     | 赞助                                                        |
 
-AI 与爬虫可读的纯文本入口：`/llms.txt`、`/index.md`，以及每篇文章和每个栏目的 `.md` 版本（如 `/blog/a-place-of-my-own.md`）。发 `Accept: text/markdown` 请求网页地址也会返回 markdown。
+AI 与爬虫可读的纯文本入口：`/llms.txt`、`/index.md`，以及每篇文章和每个栏目的 `.md` 版本（如 `/blog/writing-victor.md`）。发 `Accept: text/markdown` 请求网页地址也会返回 markdown。
 
 ## 内容维护
 
@@ -70,12 +68,14 @@ AI 与爬虫可读的纯文本入口：`/llms.txt`、`/index.md`，以及每篇�
 | 作品                                     | `src/features/craft/data.ts`                                                   |
 | 文章                                     | `src/features/doc/content/blog/*.mdx`                                          |
 | 头像与图标                               | `public/images/`、`public/*`                                                   |
+| 小游戏                                   | `public/games/spin.html`（封面与截图在 `public/games/spin/`）                  |
 
 几个约定：
 
 - **列表为空时整个区块不渲染。** 不想展示某个栏目，把对应数组清空即可，不会留下只有标题的空壳。
 - **日期、链接这类字段是选填的。** 项目没有公开链接、或不知道开始时间时，整个 `period` / `link` 字段省略即可，卡片会自动不显示那一项 —— 不要为了填满而编造。
 - **文章**用 MDX，frontmatter 需要 `title`、`description`、`createdAt`、`updatedAt`（`YYYY-MM-DD`）。分类由目录名决定，放在 `content/blog/` 下就是文章。
+- **上游作者的内容**备份在 `archive/original-content/`，只作参考，不参与构建、也不对外提供路由；发布仓库前如果不想带上它们，可以把整个 `archive/` 排除掉。
 
 ## 环境变量
 
@@ -93,6 +93,6 @@ AI 与爬虫可读的纯文本入口：`/llms.txt`、`/index.md`，以及每篇�
 
 ## 来源与许可
 
-本项目改造自 [ncdai/chanhdai.com](https://github.com/ncdai/chanhdai.com)，MIT 许可。原作者的版权声明保留在 [LICENSE](LICENSE) 中（MIT 要求），品牌相关的限制见 [TRADEMARK.md](TRADEMARK.md) —— 也就是说，代码可以随便用，但 `chanhdai` / `ncdai` 这些名字和他的头像、标识不是。
+本项目基于 [AnxForever/anx-portfolio](https://github.com/AnxForever/anx-portfolio) 改造，上游又来自 [ncdai/chanhdai.com](https://github.com/ncdai/chanhdai.com)，均使用 MIT 许可。原作者的版权声明保留在 [LICENSE](LICENSE) 中（MIT 的要求），品牌相关的限制见 [TRADEMARK.md](TRADEMARK.md)；站点已换上 Victor 自己的品牌、头像与内容。
 
 界面基础控件来自 [shadcn/ui](https://ui.shadcn.com/docs)，部分组件取自 [Cult UI](https://cult-ui.com/) 和 [Kibo UI](https://www.kibo-ui.com/)；图标用 [Lucide](https://lucide.dev/)；动效用 [Motion](https://motion.dev/)。

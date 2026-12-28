@@ -1,18 +1,16 @@
 import dynamic from "next/dynamic"
-import Link from "next/link"
 
 import { MAIN_NAV } from "@/config/site"
 import { Separator } from "@/components/ui/separator"
-import { AnxMark } from "@/components/anx-mark"
 import { CommandMenuLazy } from "@/components/command-menu-lazy"
 import { NavDesktop } from "@/components/nav-desktop"
-import { NavItemGitHub } from "@/components/nav-item-github"
 import { ThemeToggle } from "@/components/theme-toggle"
 import { BOOKMARKS } from "@/features/bookmark/data"
 import { sortBookmarksNewestFirst } from "@/features/bookmark/lib/sort"
 import type { BookmarkPreview } from "@/features/bookmark/types"
 import { getAllDocs } from "@/features/doc/data/documents"
 import type { DocPreview } from "@/features/doc/types/document"
+import { HeaderSignature } from "@/features/portfolio/components/victor-signature"
 import { getPortfolioSections } from "@/features/portfolio/data/sections"
 
 const BrandContextMenu = dynamic(
@@ -40,9 +38,7 @@ export function SiteHeader() {
     <header className="sticky top-0 z-50 max-w-screen overflow-x-clip bg-background px-2">
       <div className="screen-line-top screen-line-bottom mx-auto flex h-(--header-height) items-center gap-2 border-x screen-line-bottom-border screen-line-top-border pr-2 pl-4 group-has-data-[slot=layout-wide]/layout:container after:z-1 sm:gap-4 md:max-w-3xl">
         <BrandContextMenu>
-          <Link href="/" aria-label="Home">
-            <AnxMark className="h-6 shrink-0" />
-          </Link>
+          <HeaderSignature />
         </BrandContextMenu>
 
         <div className="flex-1" />
@@ -64,11 +60,7 @@ export function SiteHeader() {
             orientation="vertical"
             className="mx-2 max-sm:hidden data-vertical:h-5 data-vertical:self-center"
           />
-          <NavItemGitHub />
-          <Separator
-            orientation="vertical"
-            className="mx-2 data-vertical:h-5 data-vertical:self-center"
-          />
+
           <ThemeToggle />
         </div>
 

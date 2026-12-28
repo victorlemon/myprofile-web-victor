@@ -32,19 +32,19 @@ const transition: Transition = {
 }
 
 /**
- * The "ANX" logotype as an extruded block.
+ * The "VICTOR" logotype as an extruded block.
  *
  * A true isometric projection of these glyphs is not legible — their diagonal
  * strokes shear into staircases once the ground plane is tilted. Extruding the
- * flat wordmark along a fixed screen vector keeps all three letters readable,
+ * flat wordmark along a fixed screen vector keeps all six letters readable,
  * and the site's line-and-hatch treatment keeps it from reading as a solid.
  */
-export function AnxMarkSolid() {
+export function VictorMarkSolid() {
   const id = useId()
   const ids = {
-    body: `anx-body-${id}`,
-    facePattern: `anx-face-pattern-${id}`,
-    radialGradient: `anx-radial-gradient-${id}`,
+    body: `victor-body-${id}`,
+    facePattern: `victor-face-pattern-${id}`,
+    radialGradient: `victor-radial-gradient-${id}`,
   }
 
   const ref = useRef<SVGSVGElement>(null)

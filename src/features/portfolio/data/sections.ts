@@ -9,10 +9,10 @@ export function getPortfolioSections(): PortfolioSection[] {
   // Mirror the sections' empty-list guards before serializing search targets.
   const sections: (PortfolioSection & { visible: boolean })[] = [
     { id: "hello", title: "About", visible: true },
+    { id: "projects", title: "Projects", visible: PROJECTS.length > 0 },
     { id: "stack", title: "Stack", visible: TECH_STACK.length > 0 },
     { id: "experience", title: "Experience", visible: EXPERIENCES.length > 0 },
     { id: "education", title: "Education", visible: EDUCATION.length > 0 },
-    { id: "projects", title: "Projects", visible: PROJECTS.length > 0 },
     {
       id: "recognition",
       title: "Recognition",

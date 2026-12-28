@@ -7,7 +7,6 @@ import { useTiks } from "@rexa-developer/tiks/react"
 import { IconCheck, IconCopy, IconX } from "@tabler/icons-react"
 import { ChevronDownIcon } from "lucide-react"
 
-import { SOURCE_CODE_GITHUB_URL } from "@/config/site"
 import type { CopyState } from "@/hooks/use-copy-to-clipboard"
 import { Button } from "@/components/ui/button"
 import { ButtonGroup, ButtonGroupSeparator } from "@/components/ui/button-group"
@@ -20,7 +19,6 @@ import {
 import {
   ClaudeIcon,
   CursorIcon,
-  GitHubIcon,
   GrokIcon,
   MarkdownIcon,
   OpenAIIcon,
@@ -131,12 +129,6 @@ export function ViewOptions({
         icon: MarkdownIcon,
       },
       {
-        title: "Open in GitHub",
-        // Source files remain .mdx even though the public URL uses .md
-        href: `${SOURCE_CODE_GITHUB_URL}/blob/main/src/features/doc/content/${markdownUrl.replace(/^\//, "").replace(/\.md$/, ".mdx")}`,
-        icon: GitHubIcon,
-      },
-      {
         title: "Open in ChatGPT",
         href: `https://chatgpt.com/?${new URLSearchParams({
           hints: "search",
@@ -175,7 +167,7 @@ export function ViewOptions({
     ]
 
     if (isComponent) {
-      _items.splice(2, 0, {
+      _items.splice(1, 0, {
         title: "Open in v0",
         href: `https://v0.app/?${new URLSearchParams({
           q,

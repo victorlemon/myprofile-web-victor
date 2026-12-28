@@ -13,8 +13,7 @@ import {
 } from "@/components/ui/context-menu"
 import { toast } from "@/components/ui/toast"
 
-import { AnxMark, getMarkSVG } from "./anx-mark"
-import { getWordmarkSVG } from "./anx-wordmark"
+import { VictorMark, getMarkSVG, getWordmarkSVG } from "./victor-brand"
 
 export function BrandContextMenu({ children }: { children: React.ReactNode }) {
   const { success } = useTiks()
@@ -38,7 +37,7 @@ export function BrandContextMenu({ children }: { children: React.ReactNode }) {
             success()
           }}
         >
-          <AnxMark />
+          <VictorMark />
           Copy Mark as SVG
         </ContextMenuItem>
 

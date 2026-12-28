@@ -49,3 +49,6 @@ next-env.d.ts
 
 # local build artifacts for the self-hosted box
 .deploy/
+
+# upstream reference material, kept locally and never published
+archive/

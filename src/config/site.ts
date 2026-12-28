@@ -11,11 +11,11 @@ export { MAIN_NAV, MOBILE_NAV } from "./navigation"
  * Change this when a custom domain is attached — the Vercel project URL is
  * only the default.
  */
-export const SITE_DOMAIN = "anxforever.cn"
+export const SITE_DOMAIN = new URL(process.env.NEXT_PUBLIC_APP_URL || "http://localhost:3000").hostname
 
 export const SITE_INFO = {
   name: USER.displayName,
-  url: process.env.NEXT_PUBLIC_APP_URL || `https://${SITE_DOMAIN}`,
+  url: process.env.NEXT_PUBLIC_APP_URL || "http://localhost:3000",
   ogImage: USER.ogImage,
   description: USER.bio,
   keywords: USER.keywords,
@@ -23,7 +23,7 @@ export const SITE_INFO = {
 
 export const LICENSE = {
   name: "MIT License",
-  url: "https://github.com/AnxForever/anx-portfolio/blob/main/LICENSE",
+  url: "https://github.com/victorlemon/myprofile-web-victor/blob/main/LICENSE",
 }
 
 export const META_THEME_COLORS = {
@@ -38,12 +38,18 @@ export const META_THEME_COLORS = {
  */
 export const X_HANDLE: string | undefined = undefined
 
-export const GITHUB_USERNAME = SOCIAL.github.handle
-export const SOURCE_CODE_GITHUB_REPO = "AnxForever/anx-portfolio"
+export const GITHUB_USERNAME = SOCIAL.github?.handle
+export const SOURCE_CODE_GITHUB_REPO = "victorlemon/myprofile-web-victor"
 export const SOURCE_CODE_GITHUB_URL =
-  "https://github.com/AnxForever/anx-portfolio"
+  "https://github.com/victorlemon/myprofile-web-victor"
 
-export const SPONSORSHIP_URL = "https://github.com/sponsors/AnxForever"
+/**
+ * Upstream project this site was forked from. Used for the attribution in the
+ * footer; the license and trademark notices stay with the original authors.
+ */
+export const UPSTREAM_REPO_URL = "https://github.com/AnxForever/anx-portfolio"
+
+export const SPONSORSHIP_URL = process.env.NEXT_PUBLIC_SPONSORSHIP_URL || ""
 
 export const UTM_PARAMS = {
   utm_source: SITE_DOMAIN,

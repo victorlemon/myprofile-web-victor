@@ -1,8 +1,8 @@
-# AI agent guidelines for Anx's personal site
+# AI agent guidelines for Victor's personal site
 
 Next.js 16 (App Router) personal website: portfolio, blog, bookmarks, and a small MDX content layer.
 
-**Stack**: TypeScript, React 19, Tailwind CSS v4, shadcn/ui, MDX, Motion, Vitest, pnpm, Vercel
+**Stack**: TypeScript, React 19, Tailwind CSS v4, shadcn/ui, MDX, Motion, Vitest, pnpm
 
 ## Project structure
 
@@ -27,6 +27,8 @@ What remains under `src/registry/components|hooks|lib` is a plain local componen
 ## Content system
 
 Content lives in `src/features/doc/content/` as MDX, grouped by subfolder. The subfolder name is the category (there is currently only `blog/`), so a file's location determines how it is listed.
+
+Upstream author content was removed from the site and kept for reference only under `archive/original-content/`; it is outside public routes and the MDX reader. Never publish it as Victor's work.
 
 - **Data layer**: `src/features/doc/data/documents.ts` (`getAllDocs`, `getDocBySlug`, `getDocsByCategory`, `getBlogPosts`)
 - **Blog UI**: `src/features/blog/` (rendering only, imports data from `features/doc`)
@@ -61,7 +63,7 @@ pnpm check-types        # Type checking (tsc --noEmit)
 
 ### Local dev URL
 
-The dev server runs at `http://localhost:3000`, and `.env.local` sets `NEXT_PUBLIC_APP_URL` to match so generated absolute URLs line up. `next.config.ts` also allows `anx.localhost`, so a custom HTTPS dev origin works if you run something like portless in front of it. Use whichever the `.env.local` in the checkout points at — never a bare port other than the configured one.
+The dev server runs at `http://localhost:3000`, and `.env.local` sets `NEXT_PUBLIC_APP_URL` to match so generated absolute URLs line up. `next.config.ts` also allows `victor.localhost`, so a custom HTTPS dev origin works if you run something like portless in front of it. Use whichever the `.env.local` in the checkout points at — never a bare port other than the configured one.
 
 <!-- BEGIN:nextjs-agent-rules -->
 

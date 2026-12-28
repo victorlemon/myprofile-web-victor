@@ -1,6 +1,6 @@
 "use client"
 
-import { use } from "react"
+import { useEffect, useRef } from "react"
 import { formatNumber } from "@/utils/format"
 import { format, parseISO } from "date-fns"
 import { LoaderIcon } from "lucide-react"
@@ -22,29 +22,34 @@ import {
 import { SOCIAL } from "@/features/portfolio/data/social-links"
 
 export function GitHubContributionGraph({
-  contributions,
+  data,
+  source,
 }: {
-  contributions: Promise<Activity[]>
+  data: Activity[]
+  source: "github" | "blog"
 }) {
-  const data = use(contributions)
-
-  if (data.length === 0) {
-    return null
-  }
+  const container = useRef<HTMLElement>(null)
+  const isGitHub = source === "github"
+  const title = isGitHub ? "GitHub 贡献" : "博客更新"
+  useEffect(() => {
+    const calendar = container.current?.querySelector(".overflow-x-auto")
+    if (calendar) calendar.scrollLeft = calendar.scrollWidth
+  }, [data])
+  if (!data.length) return null
 
   return (
-    <figure>
+    <figure ref={container}>
       <ContributionGraph
         className="mx-auto gap-4 py-4"
         data={data}
         blockSize={12}
         blockMargin={2}
         blockRadius={0}
-        aria-label="GitHub Contributions Graph"
+        aria-label={title}
       >
         <ContributionGraphCalendar
           className="px-4 **:data-[slot=month-labels]:text-muted-foreground"
-          title="GitHub Contributions"
+          title={title}
           aria-hidden
         >
           {({ activity, dayIndex, weekIndex }) => (
@@ -62,8 +67,8 @@ export function GitHubContributionGraph({
               />
               <TooltipContent className="font-sans">
                 <p>
-                  {activity.count} contribution{activity.count > 1 ? "s" : null}{" "}
-                  on {format(parseISO(activity.date), "d MMM yyyy")}
+                  {format(parseISO(activity.date), "yyyy-MM-dd")} ·{" "}
+                  {activity.count} 次{isGitHub ? "贡献" : "博客更新"}
                 </p>
               </TooltipContent>
             </Tooltip>
@@ -77,19 +82,23 @@ export function GitHubContributionGraph({
                 <span className="mr-2 tracking-wide text-muted-foreground/80">
                   Fig. 2.
                 </span>
-                {formatNumber(totalCount)} contributions,{" "}
-                {format(parseISO(data[0].date), "d MMM yyyy")} –{" "}
-                {format(parseISO(data[data.length - 1].date), "d MMM yyyy")}.
-                Source:{" "}
-                <a
-                  href={SOCIAL.github.href}
-                  className="link-underline"
-                  target="_blank"
-                  rel="noopener"
-                >
-                  GitHub
-                </a>
-                .
+                {isGitHub ? (
+                  <a
+                    href={SOCIAL.github?.href}
+                    className="link-underline"
+                    target="_blank"
+                    rel="noopener"
+                  >
+                    @{SOCIAL.github?.handle}
+                  </a>
+                ) : (
+                  "GitHub 暂不可用，显示博客更新"
+                )}
+                {" · "}
+                {formatNumber(totalCount)} 次{isGitHub ? "贡献" : "更新"}
+                {" · "}
+                {format(parseISO(data[0].date), "yyyy.MM.dd")} –{" "}
+                {format(parseISO(data[data.length - 1].date), "yyyy.MM.dd")}
               </figcaption>
             )}
           </ContributionGraphTotalCount>

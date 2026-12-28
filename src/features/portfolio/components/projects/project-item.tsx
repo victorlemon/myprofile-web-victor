@@ -28,6 +28,7 @@ import { Markdown } from "@/components/markdown"
 
 import type { Project } from "../../types/projects"
 import { ProjectTitle } from "./project-title"
+import { SpinShowcase } from "./spin-showcase"
 
 export function ProjectItem({
   className,
@@ -42,6 +43,16 @@ export function ProjectItem({
   /** Download count for `project.hfModel`; null hides the badge. */
   hfDownloads?: number | null
 }) {
+  if (project.id === "rally-spin" && project.link) {
+    return (
+      <SpinShowcase
+        title={project.title}
+        summary={project.summary}
+        href={project.link}
+      />
+    )
+  }
+
   const { period, repo, hfModel } = project
   const isOngoing = !period?.end
   const isSinglePeriod = period?.end === period?.start

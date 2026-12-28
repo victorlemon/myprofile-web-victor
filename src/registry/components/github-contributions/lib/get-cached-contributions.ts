@@ -15,12 +15,28 @@ export const getCachedContributions = unstable_cache(
       return []
     }
 
-    const res = await fetch(`${apiUrl}/${username}?y=last`)
+    const res = await fetch(`${apiUrl}/${username}?y=last`, {
+      signal: AbortSignal.timeout(4500),
+    })
     if (!res.ok) {
-      return []
+      throw new Error("GitHub contributions unavailable")
     }
     const data = (await res.json()) as GitHubContributionsResponse
-    return data.contributions ?? []
+    if (
+      !Array.isArray(data.contributions) ||
+      !data.contributions.every(
+        ({ date, count, level }) =>
+          /^\d{4}-\d{2}-\d{2}$/.test(date) &&
+          Number.isFinite(Date.parse(date)) &&
+          Number.isSafeInteger(count) &&
+          count >= 0 &&
+          Number.isInteger(level) &&
+          level >= 0 &&
+          level <= 4
+      )
+    )
+      throw new Error("Invalid GitHub contributions")
+    return data.contributions.sort((a, b) => a.date.localeCompare(b.date))
   },
   ["github-contributions"],
   { revalidate: 86400 } // Cache for 1 day (86400 seconds)
