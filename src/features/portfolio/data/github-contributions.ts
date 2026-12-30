@@ -4,7 +4,10 @@ import { formatISO, parseISO, subDays } from "date-fns"
 
 import { GITHUB_USERNAME } from "@/config/site"
 import type { Activity } from "@/registry/components/contribution-graph"
-import { getCachedContributions } from "@/registry/components/github-contributions/lib/get-cached-contributions"
+import {
+  getCachedContributions,
+  getCachedContributionsFromHtml,
+} from "@/registry/components/github-contributions/lib/get-cached-contributions"
 import { getBlogPosts } from "@/features/doc/data/documents"
 
 import { USER } from "./user"
@@ -40,6 +43,12 @@ export async function getGitHubContributions() {
     )
     if (contributions.length)
       return { source: "github" as const, contributions }
+
+    const htmlContributions = await getCachedContributionsFromHtml(
+      GITHUB_USERNAME
+    ).catch(() => [])
+    if (htmlContributions.length)
+      return { source: "github" as const, contributions: htmlContributions }
   }
   return { source: "blog" as const, contributions: getSiteActivity() }
 }
