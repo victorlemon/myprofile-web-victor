@@ -1,24 +1,7 @@
-import Image from "next/image"
 import Link from "next/link"
 import { ArrowUpRight, BookOpen, Play } from "lucide-react"
 
-function SpinGallery() {
-  return (
-    <figure>
-      <div className="relative isolate aspect-1366/768 overflow-hidden bg-[#111c30]">
-        <Image
-          src="/games/spin/match.webp"
-          alt="单人练习实机画面，站在肥嘟嘟身后，隔网面对奶蛙"
-          fill
-          loading="lazy"
-          decoding="async"
-          unoptimized
-          className="object-contain"
-        />
-      </div>
-    </figure>
-  )
-}
+import { SpinPhone } from "./spin-phone"
 
 export function SpinShowcase({
   title,
@@ -31,7 +14,7 @@ export function SpinShowcase({
 }) {
   return (
     <article id="rally-spin" className="scroll-mt-(--header-height)">
-      <SpinGallery />
+      <SpinPhone />
       <div className="p-4 sm:p-6">
         <div className="flex items-center gap-3">
           <h3 className="text-2xl font-bold tracking-tight">{title}</h3>
