@@ -60,7 +60,7 @@ export function FramedImage({
         <div className="pointer-events-none absolute inset-0 rounded-xl inset-ring-1 inset-ring-black/10 dark:inset-ring-white/10" />
       </div>
       {caption && (
-        <figcaption className="mt-2 text-center text-xs text-muted-foreground">
+        <figcaption className="mt-1.5 text-center text-xs text-muted-foreground">
           {caption}
         </figcaption>
       )}
