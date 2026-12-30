@@ -13,7 +13,7 @@ new: true
 
 正面可见大面积金属散热鳍片以覆盖主控芯片，配备两个SFP+光模块插槽；其侧面的PCIe金手指较短，背面布有常规电子元器件，主机接口为PCIe x8，外部网络接口为双SFP+。
 
-<div className="not-typeset my-3 grid grid-cols-2 gap-2.5 sm:grid-cols-3">
+<div className="not-prose my-3 grid grid-cols-2 gap-2.5 sm:grid-cols-3">
   <FramedImage
     src="/images/blog/poc-library/image1.webp"
     alt="万兆网卡-正面"
@@ -50,7 +50,7 @@ new: true
 
 正面配备小型金属散热片，提供两个RJ45电口（网线接口）；侧面卡体较薄且金手指较短，适用于基础千兆网络互联。
 
-<div className="not-typeset my-3 grid grid-cols-2 gap-2.5 sm:grid-cols-3">
+<div className="not-prose my-3 grid grid-cols-2 gap-2.5 sm:grid-cols-3">
   <FramedImage
     src="/images/blog/poc-library/image4.webp"
     alt="千兆网卡-正面"
@@ -87,7 +87,7 @@ new: true
 
 正面被黑色大型散热鳍片覆盖，配备单/双QSFP28高速接口；其侧面的PCIe金手指明显比万兆网卡长，主机接口为PCIe x16，以支撑100Gbps的高带宽需求，P/N码为MCX516A-CCAT。
 
-<div className="not-typeset my-3 grid grid-cols-2 gap-2.5 sm:grid-cols-3">
+<div className="not-prose my-3 grid grid-cols-2 gap-2.5 sm:grid-cols-3">
   <FramedImage
     src="/images/blog/poc-library/image7.webp"
     alt="RoCE 卡（以太）正面"
@@ -124,7 +124,7 @@ new: true
 
 正面被黑色大型散热鳍片覆盖，配备双 QSFP28 高速接口；其侧面的 PCIe 金手指明显比万兆网卡长，主机接口为 PCIe x16，支持 EDR 100G InfiniBand 与 100GbE 双协议切换，以支撑 100Gbps 的高带宽需求，P/N 码：MCX556A-ECAT或者MCX456A-ECAT。注意：Infiniband卡和ROCE卡的外观一致，肉眼无法分辨，可通过外壳P/N号识别。
 
-<div className="not-typeset my-3 grid grid-cols-2 gap-2.5 sm:grid-cols-2">
+<div className="not-prose my-3 grid grid-cols-2 gap-2.5 sm:grid-cols-2">
   <FramedImage
     src="/images/blog/poc-library/image9.webp"
     alt="InfiniBand 卡正面"
@@ -171,7 +171,7 @@ new: true
 
 正面中央为主控芯片，覆盖小型散热片，边缘带有缓存插槽；侧面挡板留有外接存储线缆的Mini-SAS HD接口，底部为长条形PCIe金手指，主机接口通常为PCIe x8，用于连接硬盘背板组建阵列。
 
-<div className="not-typeset my-3 grid grid-cols-2 gap-2.5 sm:grid-cols-2">
+<div className="not-prose my-3 grid grid-cols-2 gap-2.5 sm:grid-cols-2">
   <FramedImage
     src="/images/blog/poc-library/image12.webp"
     alt="RAID 卡正面"
@@ -198,7 +198,7 @@ new: true
 
 Direct-IO G41 3200GB PCIe Flash 卡，属于 AIC 形态 NVMe 企业级插卡固态硬盘，台账物料简称 Flash 卡。规格 3.2TB，NVMe 协议，PCIe x8 通道，半长全高 HHHL 挡板，可直接插入服务器 PCIe 插槽。卡上板载焊接 NAND 闪存颗粒，集成主控，本身就是独立存储盘，并非 M.2 转接卡、RAID 卡。优势为低时延、高随机 IOPS，常用于数据库缓存、Redis 加速、热点数据缓存、服务器 POC 性能测试，适配 x86 机架服务器。
 
-<div className="not-typeset my-3 grid grid-cols-2 gap-2.5 sm:grid-cols-3">
+<div className="not-prose my-3 grid grid-cols-2 gap-2.5 sm:grid-cols-3">
   <FramedImage
     src="/images/blog/poc-library/image14.webp"
     alt="Flash 卡正面"
@@ -235,7 +235,7 @@ Direct-IO G41 3200GB PCIe Flash 卡，属于 AIC 形态 NVMe 企业级插卡固�
 
 本质是一个“光电信号转换器”。把一端插入交换机或服务器的光口（SFP+），另一端的 RJ45 接口就成了一个普通的千兆/万兆电口，这样普通的网线就能直接连接进来了。它解决了光口设备无法直接插网线的问题。由于转换芯片工作时发热量极大，插拔时要注意防烫，并保证机柜散热良好。
 
-<div className="not-typeset my-3 grid grid-cols-2 gap-2.5 sm:grid-cols-3">
+<div className="not-prose my-3 grid grid-cols-2 gap-2.5 sm:grid-cols-3">
   <FramedImage
     src="/images/blog/poc-library/image17.webp"
     alt="光转电模块正面"
@@ -272,7 +272,7 @@ Direct-IO G41 3200GB PCIe Flash 卡，属于 AIC 形态 NVMe 企业级插卡固�
 
 模块整体呈金属矩形长条状，前端（插入设备的一端）是标准的 SFP+ 或 QSFP 光口插头，带有金属拉环或塑料卡扣用于插拔。外壳上贴有出厂标签（含速率、波长、序列号等），尾部是用于连接光纤跳线的 LC 或 MPO 光纤接口。
 
-<div className="not-typeset my-3 grid grid-cols-2 gap-2.5 sm:grid-cols-3">
+<div className="not-prose my-3 grid grid-cols-2 gap-2.5 sm:grid-cols-3">
   <FramedImage
     src="/images/blog/poc-library/image20.webp"
     alt="光模块正面"
@@ -309,7 +309,7 @@ Direct-IO G41 3200GB PCIe Flash 卡，属于 AIC 形态 NVMe 企业级插卡固�
 
 U.2 形态 NVMe 企业级固态硬盘，采用 PCIe NVMe 协议，2.5 寸盘体，SFF-8639 接口，支持热插拔。相比 SATA、SAS 硬盘拥有更低访问延迟、更高并发 IO 性能，搭载企业级闪存，具备掉电保护、健康监控能力，可 7×24 小时稳定运行，多用于数据库、缓存、POC 性能测试等高性能业务场景。
 
-<div className="not-typeset my-3 grid grid-cols-2 gap-2.5 sm:grid-cols-2">
+<div className="not-prose my-3 grid grid-cols-2 gap-2.5 sm:grid-cols-2">
   <FramedImage
     src="/images/blog/poc-library/image23.webp"
     alt="忆恒创源 PBlaze6 7.68TB U.2 NVMe SSD"
@@ -336,7 +336,7 @@ U.2 形态 NVMe 企业级固态硬盘，采用 PCIe NVMe 协议，2.5 寸盘体�
 
 依靠高速旋转碟片 + 磁头电磁读写数据，常见接口分为 SATA、SAS。优势是单位 TB 存储成本低、可做到超大容量；缺点是寻道延迟高、随机 IO 性能差，内部精密结构怕震动、磕碰。企业级 SAS HDD 支持双端口冗余、7×24 小时不间断上电，多用于冷数据存放、数据备份、归档存储、视频素材落地。
 
-<div className="not-typeset my-3 grid grid-cols-2 gap-2.5 sm:grid-cols-2">
+<div className="not-prose my-3 grid grid-cols-2 gap-2.5 sm:grid-cols-2">
   <FramedImage
     src="/images/blog/poc-library/image25.webp"
     alt="HDD 正面"
@@ -363,7 +363,7 @@ U.2 形态 NVMe 企业级固态硬盘，采用 PCIe NVMe 协议，2.5 寸盘体�
 
 标准 2.5 英寸盘体，SATA3.0 协议，理论带宽上限 6Gbps，接口为 7 针数据 + 15 针供电分离式 SATA 接口。读写性能优于机械 HDD，低于 NVMe 协议固态，价格适中，部署方便，常用来做服务器系统盘、普通业务数据盘、中小型缓存业务。
 
-<div className="not-typeset my-3 grid grid-cols-2 gap-2.5 sm:grid-cols-2">
+<div className="not-prose my-3 grid grid-cols-2 gap-2.5 sm:grid-cols-2">
   <FramedImage
     src="/images/blog/poc-library/image27.webp"
     alt="SATA SSD 正面"
@@ -392,7 +392,7 @@ U.2 形态 NVMe 企业级固态硬盘，采用 PCIe NVMe 协议，2.5 寸盘体�
 
 内存标签示例：`64GB 2Rx4 PC5-4800B-RB0-09`（PC5 表示 DDR5 型号内存，4800B 表示频率）；`32GB 2Rx4 PC4-3200RA-12-12-RB0`（PC4 表示 DDR4 型号内存）。
 
-<div className="not-typeset my-3 grid grid-cols-2 gap-2.5 sm:grid-cols-2">
+<div className="not-prose my-3 grid grid-cols-2 gap-2.5 sm:grid-cols-2">
   <FramedImage
     src="/images/blog/poc-library/image29.webp"
     alt="内存条正面"
@@ -423,7 +423,7 @@ U.2 形态 NVMe 企业级固态硬盘，采用 PCIe NVMe 协议，2.5 寸盘体�
 
 SFP+ DAC 有源铜缆，两端 SFP + 光口接头，无需光模块，短距离直连万兆网卡与交换机。用于万兆业务网、存储以太网，多用于机柜内短距离互联。
 
-<div className="not-typeset my-3 grid grid-cols-2 gap-2.5 sm:grid-cols-2">
+<div className="not-prose my-3 grid grid-cols-2 gap-2.5 sm:grid-cols-2">
   <FramedImage
     src="/images/blog/poc-library/image31.webp"
     alt="万兆线缆 1"
@@ -483,7 +483,7 @@ E 开头 DAC（MCP1600Exxx）：IB 专用 DAC，用于 InfiniBand 原生 RDMA �
 | MCP1600-E004E26 | 4m                                  |
 | MCP1600-E005E26 | 5m                                  |
 
-<div className="not-typeset my-3 grid grid-cols-2 gap-2.5 sm:grid-cols-2">
+<div className="not-prose my-3 grid grid-cols-2 gap-2.5 sm:grid-cols-2">
   <FramedImage
     src="/images/blog/poc-library/image35.webp"
     alt="InfiniBand 线 1"
@@ -532,7 +532,7 @@ QSFP28 接口有源 DAC 铜缆，属于以太网链路线缆，搭配 MCX516A-CC
 
 注意：ROCE线缆和Infiniband线的外观一致，肉眼无法分辨，可通过外壳P/N号识别：E 头给 IB，C 头给以太网 RoCE。详细知识可查看链接：PB_MCP1600-Cxxx_100GbE_QSFP28_DAC.pdf PB_MCP1600-Exxx_100Gbps_QSFP28_DAC.pdf
 
-<div className="not-typeset my-3 grid grid-cols-2 gap-2.5 sm:grid-cols-2">
+<div className="not-prose my-3 grid grid-cols-2 gap-2.5 sm:grid-cols-2">
   <FramedImage
     src="/images/blog/poc-library/image39.webp"
     alt="RoCE 线缆 1"
@@ -579,7 +579,7 @@ QSFP28 接口有源 DAC 铜缆，属于以太网链路线缆，搭配 MCX516A-CC
 
 由 100G 光模块 + 光纤跳线组合，链路为以太网，承载 RoCE v2 协议。相比 DAC 铜缆，传输距离更远，支持跨机柜、跨机房远距离组网，用于长距离的 100G 高速 RoCE 存储集群、AI 算力互联。
 
-<div className="not-typeset my-3 grid grid-cols-2 gap-2.5 sm:grid-cols-3">
+<div className="not-prose my-3 grid grid-cols-2 gap-2.5 sm:grid-cols-3">
   <FramedImage
     src="/images/blog/poc-library/image43.webp"
     alt="光纤 RoCE 线缆 1"
@@ -616,7 +616,7 @@ QSFP28 接口有源 DAC 铜缆，属于以太网链路线缆，搭配 MCX516A-CC
 
 LC-LC 光纤跳线两端为 LC 方形小接头，双芯成对收发，黄色外皮为单模光纤，适配 1310nm 波长，衰减低、传输距离远，搭配光模块承载以太网、RoCE 高速链路；MPO 跳线为多芯集成接头，青绿色外皮为多模光纤，适用于 100G 并行高速互联，多用于机房高密度集群布线。
 
-<div className="not-typeset my-3 grid grid-cols-2 gap-2.5 sm:grid-cols-2">
+<div className="not-prose my-3 grid grid-cols-2 gap-2.5 sm:grid-cols-2">
   <FramedImage
     src="/images/blog/poc-library/image46.webp"
     alt="LC-LC 光纤跳线 1"
