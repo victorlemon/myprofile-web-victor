@@ -43,18 +43,27 @@ export function IframeEmbed({
 
 export function FramedImage({
   canZoom = true,
+  caption,
+  className,
   ...props
 }: React.ComponentProps<"img"> & {
   canZoom?: boolean
+  caption?: string
 }) {
   // eslint-disable-next-line jsx-a11y/alt-text
-  const image = <img {...props} />
+  const image = <img className={cn("w-full", className)} {...props} />
 
   return (
-    <figure className="relative [&_img]:rounded-xl">
-      {canZoom ? <ImageZoom>{image}</ImageZoom> : image}
-
-      <div className="pointer-events-none absolute inset-0 rounded-xl inset-ring-1 inset-ring-black/10 dark:inset-ring-white/10" />
+    <figure className="relative">
+      <div className="relative [&_img]:rounded-xl">
+        {canZoom ? <ImageZoom>{image}</ImageZoom> : image}
+        <div className="pointer-events-none absolute inset-0 rounded-xl inset-ring-1 inset-ring-black/10 dark:inset-ring-white/10" />
+      </div>
+      {caption && (
+        <figcaption className="mt-2 text-center text-xs text-muted-foreground">
+          {caption}
+        </figcaption>
+      )}
     </figure>
   )
 }

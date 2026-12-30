@@ -1,0 +1,853 @@
+---
+title: "POC 库相关知识"
+description: "POC 硬件配件识别、POC 库发货与回收流程，以及办公资产领用和礼品库管理说明。"
+createdAt: "2026-12-30"
+updatedAt: "2026-12-30"
+pinned: true
+new: true
+---
+
+本文按 POC 库常见物料和流程整理：先是服务器硬件配件识别，再是 POC 设备发货与回收，最后是办公资产和礼品库管理。
+
+## POC 库相关
+
+### POC 硬件相关知识
+
+#### 1.1 万兆网卡
+
+正面可见大面积金属散热鳍片以覆盖主控芯片，配备两个SFP+光模块插槽；其侧面的PCIe金手指较短，背面布有常规电子元器件，主机接口为PCIe x8，外部网络接口为双SFP+。
+
+<div className="not-typeset my-6 grid grid-cols-2 gap-3 sm:grid-cols-3">
+  <FramedImage
+    src="/images/blog/poc-library/image1.webp"
+    alt="万兆网卡-正面"
+    width={1400}
+    height={1050}
+    caption="万兆网卡-正面"
+    loading="lazy"
+    decoding="async"
+    className="w-full"
+  />
+  <FramedImage
+    src="/images/blog/poc-library/image2.webp"
+    alt="万兆网卡-侧面"
+    width={1400}
+    height={1050}
+    caption="万兆网卡-侧面"
+    loading="lazy"
+    decoding="async"
+    className="w-full"
+  />
+  <FramedImage
+    src="/images/blog/poc-library/image3.webp"
+    alt="万兆网卡-背面"
+    width={1400}
+    height={1050}
+    caption="万兆网卡-背面"
+    loading="lazy"
+    decoding="async"
+    className="w-full"
+  />
+</div>
+
+#### 1.2 千兆网卡
+
+正面配备小型金属散热片，提供两个RJ45电口（网线接口）；侧面卡体较薄且金手指较短，适用于基础千兆网络互联。
+
+<div className="not-typeset my-6 grid grid-cols-2 gap-3 sm:grid-cols-3">
+  <FramedImage
+    src="/images/blog/poc-library/image4.webp"
+    alt="千兆网卡-正面"
+    width={1400}
+    height={1050}
+    caption="千兆网卡-正面"
+    loading="lazy"
+    decoding="async"
+    className="w-full"
+  />
+  <FramedImage
+    src="/images/blog/poc-library/image5.webp"
+    alt="千兆网卡-侧面"
+    width={1400}
+    height={1050}
+    caption="千兆网卡-侧面"
+    loading="lazy"
+    decoding="async"
+    className="w-full"
+  />
+  <FramedImage
+    src="/images/blog/poc-library/image6.webp"
+    alt="千兆网卡-背面"
+    width={1050}
+    height={1400}
+    caption="千兆网卡-背面"
+    loading="lazy"
+    decoding="async"
+    className="w-full"
+  />
+</div>
+
+#### 1.3 RoCE 卡（以太）
+
+正面被黑色大型散热鳍片覆盖，配备单/双QSFP28高速接口；其侧面的PCIe金手指明显比万兆网卡长，主机接口为PCIe x16，以支撑100Gbps的高带宽需求，P/N码为MCX516A-CCAT。
+
+<div className="not-typeset my-6 grid grid-cols-2 gap-3 sm:grid-cols-3">
+  <FramedImage
+    src="/images/blog/poc-library/image7.webp"
+    alt="RoCE 卡（以太）正面"
+    width={1400}
+    height={1050}
+    caption="RoCE 卡（以太）正面"
+    loading="lazy"
+    decoding="async"
+    className="w-full"
+  />
+  <FramedImage
+    src="/images/blog/poc-library/image2.webp"
+    alt="RoCE 卡（以太）侧面"
+    width={1400}
+    height={1050}
+    caption="RoCE 卡（以太）侧面"
+    loading="lazy"
+    decoding="async"
+    className="w-full"
+  />
+  <FramedImage
+    src="/images/blog/poc-library/image8.webp"
+    alt="RoCE 卡（以太）背面"
+    width={1400}
+    height={1050}
+    caption="RoCE 卡（以太）背面"
+    loading="lazy"
+    decoding="async"
+    className="w-full"
+  />
+</div>
+
+#### 1.4 InfiniBand 卡
+
+正面被黑色大型散热鳍片覆盖，配备双 QSFP28 高速接口；其侧面的 PCIe 金手指明显比万兆网卡长，主机接口为 PCIe x16，支持 EDR 100G InfiniBand 与 100GbE 双协议切换，以支撑 100Gbps 的高带宽需求，P/N 码：MCX556A-ECAT或者MCX456A-ECAT。注意：Infiniband卡和ROCE卡的外观一致，肉眼无法分辨，可通过外壳P/N号识别。
+
+<div className="not-typeset my-6 grid grid-cols-2 gap-3 sm:grid-cols-2">
+  <FramedImage
+    src="/images/blog/poc-library/image9.webp"
+    alt="InfiniBand 卡正面"
+    width={1400}
+    height={1050}
+    caption="InfiniBand 卡正面"
+    loading="lazy"
+    decoding="async"
+    className="w-full"
+  />
+  <FramedImage
+    src="/images/blog/poc-library/image2.webp"
+    alt="InfiniBand 卡侧面"
+    width={1400}
+    height={1050}
+    caption="InfiniBand 卡侧面"
+    loading="lazy"
+    decoding="async"
+    className="w-full"
+  />
+  <FramedImage
+    src="/images/blog/poc-library/image11.webp"
+    alt="InfiniBand 卡背面"
+    width={1400}
+    height={1050}
+    caption="InfiniBand 卡背面"
+    loading="lazy"
+    decoding="async"
+    className="w-full"
+  />
+  <FramedImage
+    src="/images/blog/poc-library/image10.webp"
+    alt="InfiniBand 卡背面（补充）"
+    width={1400}
+    height={1050}
+    caption="InfiniBand 卡背面（补充）"
+    loading="lazy"
+    decoding="async"
+    className="w-full"
+  />
+</div>
+
+#### 1.5 RAID 卡
+
+正面中央为主控芯片，覆盖小型散热片，边缘带有缓存插槽；侧面挡板留有外接存储线缆的Mini-SAS HD接口，底部为长条形PCIe金手指，主机接口通常为PCIe x8，用于连接硬盘背板组建阵列。
+
+<div className="not-typeset my-6 grid grid-cols-2 gap-3 sm:grid-cols-2">
+  <FramedImage
+    src="/images/blog/poc-library/image12.webp"
+    alt="RAID 卡正面"
+    width={1400}
+    height={1050}
+    caption="RAID 卡正面"
+    loading="lazy"
+    decoding="async"
+    className="w-full"
+  />
+  <FramedImage
+    src="/images/blog/poc-library/image13.webp"
+    alt="RAID 卡侧面"
+    width={1400}
+    height={1050}
+    caption="RAID 卡侧面"
+    loading="lazy"
+    decoding="async"
+    className="w-full"
+  />
+</div>
+
+#### 1.6 Flash 卡
+
+Direct-IO G41 3200GB PCIe Flash 卡，属于 AIC 形态 NVMe 企业级插卡固态硬盘，台账物料简称 Flash 卡。规格 3.2TB，NVMe 协议，PCIe x8 通道，半长全高 HHHL 挡板，可直接插入服务器 PCIe 插槽。卡上板载焊接 NAND 闪存颗粒，集成主控，本身就是独立存储盘，并非 M.2 转接卡、RAID 卡。优势为低时延、高随机 IOPS，常用于数据库缓存、Redis 加速、热点数据缓存、服务器 POC 性能测试，适配 x86 机架服务器。
+
+<div className="not-typeset my-6 grid grid-cols-2 gap-3 sm:grid-cols-3">
+  <FramedImage
+    src="/images/blog/poc-library/image14.webp"
+    alt="Flash 卡正面"
+    width={1400}
+    height={1050}
+    caption="Flash 卡正面"
+    loading="lazy"
+    decoding="async"
+    className="w-full"
+  />
+  <FramedImage
+    src="/images/blog/poc-library/image15.webp"
+    alt="Flash 卡侧面"
+    width={1400}
+    height={1050}
+    caption="Flash 卡侧面"
+    loading="lazy"
+    decoding="async"
+    className="w-full"
+  />
+  <FramedImage
+    src="/images/blog/poc-library/image16.webp"
+    alt="Flash 卡背面"
+    width={1400}
+    height={1050}
+    caption="Flash 卡背面"
+    loading="lazy"
+    decoding="async"
+    className="w-full"
+  />
+</div>
+
+#### 1.7 光转电模块
+
+本质是一个“光电信号转换器”。把一端插入交换机或服务器的光口（SFP+），另一端的 RJ45 接口就成了一个普通的千兆/万兆电口，这样普通的网线就能直接连接进来了。它解决了光口设备无法直接插网线的问题。由于转换芯片工作时发热量极大，插拔时要注意防烫，并保证机柜散热良好。
+
+<div className="not-typeset my-6 grid grid-cols-2 gap-3 sm:grid-cols-3">
+  <FramedImage
+    src="/images/blog/poc-library/image17.webp"
+    alt="光转电模块正面"
+    width={295}
+    height={394}
+    caption="光转电模块正面"
+    loading="lazy"
+    decoding="async"
+    className="w-full"
+  />
+  <FramedImage
+    src="/images/blog/poc-library/image18.webp"
+    alt="光转电模块背面"
+    width={1050}
+    height={1400}
+    caption="光转电模块背面"
+    loading="lazy"
+    decoding="async"
+    className="w-full"
+  />
+  <FramedImage
+    src="/images/blog/poc-library/image19.webp"
+    alt="光转电模块侧面"
+    width={1400}
+    height={1050}
+    caption="光转电模块侧面"
+    loading="lazy"
+    decoding="async"
+    className="w-full"
+  />
+</div>
+
+#### 1.8 光模块
+
+模块整体呈金属矩形长条状，前端（插入设备的一端）是标准的 SFP+ 或 QSFP 光口插头，带有金属拉环或塑料卡扣用于插拔。外壳上贴有出厂标签（含速率、波长、序列号等），尾部是用于连接光纤跳线的 LC 或 MPO 光纤接口。
+
+<div className="not-typeset my-6 grid grid-cols-2 gap-3 sm:grid-cols-3">
+  <FramedImage
+    src="/images/blog/poc-library/image20.webp"
+    alt="光模块正面"
+    width={1050}
+    height={1400}
+    caption="光模块正面"
+    loading="lazy"
+    decoding="async"
+    className="w-full"
+  />
+  <FramedImage
+    src="/images/blog/poc-library/image21.webp"
+    alt="光模块侧面"
+    width={1400}
+    height={1050}
+    caption="光模块侧面"
+    loading="lazy"
+    decoding="async"
+    className="w-full"
+  />
+  <FramedImage
+    src="/images/blog/poc-library/image22.webp"
+    alt="光模块背面"
+    width={258}
+    height={344}
+    caption="光模块背面"
+    loading="lazy"
+    decoding="async"
+    className="w-full"
+  />
+</div>
+
+#### 1.9 NVMe SSD
+
+U.2 形态 NVMe 企业级固态硬盘，采用 PCIe NVMe 协议，2.5 寸盘体，SFF-8639 接口，支持热插拔。相比 SATA、SAS 硬盘拥有更低访问延迟、更高并发 IO 性能，搭载企业级闪存，具备掉电保护、健康监控能力，可 7×24 小时稳定运行，多用于数据库、缓存、POC 性能测试等高性能业务场景。
+
+<div className="not-typeset my-6 grid grid-cols-2 gap-3 sm:grid-cols-2">
+  <FramedImage
+    src="/images/blog/poc-library/image23.webp"
+    alt="忆恒创源 PBlaze6 7.68TB U.2 NVMe SSD"
+    width={617}
+    height={463}
+    caption="忆恒创源 PBlaze6 7.68TB U.2 NVMe SSD"
+    loading="lazy"
+    decoding="async"
+    className="w-full"
+  />
+  <FramedImage
+    src="/images/blog/poc-library/image24.webp"
+    alt="U.2 NVMe SSD（另一面）"
+    width={617}
+    height={463}
+    caption="U.2 NVMe SSD（另一面）"
+    loading="lazy"
+    decoding="async"
+    className="w-full"
+  />
+</div>
+
+#### 1.10 HDD（机械硬盘）
+
+依靠高速旋转碟片 + 磁头电磁读写数据，常见接口分为 SATA、SAS。优势是单位 TB 存储成本低、可做到超大容量；缺点是寻道延迟高、随机 IO 性能差，内部精密结构怕震动、磕碰。企业级 SAS HDD 支持双端口冗余、7×24 小时不间断上电，多用于冷数据存放、数据备份、归档存储、视频素材落地。
+
+<div className="not-typeset my-6 grid grid-cols-2 gap-3 sm:grid-cols-2">
+  <FramedImage
+    src="/images/blog/poc-library/image25.webp"
+    alt="HDD 正面"
+    width={1400}
+    height={1050}
+    caption="HDD 正面"
+    loading="lazy"
+    decoding="async"
+    className="w-full"
+  />
+  <FramedImage
+    src="/images/blog/poc-library/image26.webp"
+    alt="HDD 侧面"
+    width={1400}
+    height={1050}
+    caption="HDD 侧面"
+    loading="lazy"
+    decoding="async"
+    className="w-full"
+  />
+</div>
+
+#### 1.11 SATA SSD
+
+标准 2.5 英寸盘体，SATA3.0 协议，理论带宽上限 6Gbps，接口为 7 针数据 + 15 针供电分离式 SATA 接口。读写性能优于机械 HDD，低于 NVMe 协议固态，价格适中，部署方便，常用来做服务器系统盘、普通业务数据盘、中小型缓存业务。
+
+<div className="not-typeset my-6 grid grid-cols-2 gap-3 sm:grid-cols-2">
+  <FramedImage
+    src="/images/blog/poc-library/image27.webp"
+    alt="SATA SSD 正面"
+    width={1400}
+    height={1050}
+    caption="SATA SSD 正面"
+    loading="lazy"
+    decoding="async"
+    className="w-full"
+  />
+  <FramedImage
+    src="/images/blog/poc-library/image28.webp"
+    alt="SATA SSD 背面"
+    width={1400}
+    height={1050}
+    caption="SATA SSD 背面"
+    loading="lazy"
+    decoding="async"
+    className="w-full"
+  />
+</div>
+
+#### 1.12 内存条
+
+服务器专用 ECC 内存（主流 DDR4、DDR5），是 CPU 运算的高速临时缓存，断电后数据全部丢失。带 ECC 纠错功能，可以自动修正运行中内存比特错误，保障服务器长时间稳定运行；参数包含容量、频率、Rank 数，不同 Rank、规格混插会影响内存带宽与兼容性，广泛用于服务器、AI 工作站。
+
+内存标签示例：`64GB 2Rx4 PC5-4800B-RB0-09`（PC5 表示 DDR5 型号内存，4800B 表示频率）；`32GB 2Rx4 PC4-3200RA-12-12-RB0`（PC4 表示 DDR4 型号内存）。
+
+<div className="not-typeset my-6 grid grid-cols-2 gap-3 sm:grid-cols-2">
+  <FramedImage
+    src="/images/blog/poc-library/image29.webp"
+    alt="内存条正面"
+    width={1050}
+    height={1400}
+    caption="内存条正面"
+    loading="lazy"
+    decoding="async"
+    className="w-full"
+  />
+  <FramedImage
+    src="/images/blog/poc-library/image30.webp"
+    alt="内存条背面"
+    width={1050}
+    height={1400}
+    caption="内存条背面"
+    loading="lazy"
+    decoding="async"
+    className="w-full"
+  />
+</div>
+
+#### 1.13 千兆网线
+
+一般为超五类、六类非屏蔽 / 屏蔽双绞线，两端 RJ45 水晶头，最大带宽 1Gbps。成本低廉、即插即用，用于服务器千兆电口网卡接入、普通办公业务、管理网、IPMI 带外管理网络，传输距离最远 100 米。
+
+#### 1.14 万兆线缆
+
+SFP+ DAC 有源铜缆，两端 SFP + 光口接头，无需光模块，短距离直连万兆网卡与交换机。用于万兆业务网、存储以太网，多用于机柜内短距离互联。
+
+<div className="not-typeset my-6 grid grid-cols-2 gap-3 sm:grid-cols-2">
+  <FramedImage
+    src="/images/blog/poc-library/image31.webp"
+    alt="万兆线缆 1"
+    width={1400}
+    height={1050}
+    caption="万兆线缆 1"
+    loading="lazy"
+    decoding="async"
+    className="w-full"
+  />
+  <FramedImage
+    src="/images/blog/poc-library/image32.webp"
+    alt="万兆线缆 2"
+    width={1400}
+    height={1050}
+    caption="万兆线缆 2"
+    loading="lazy"
+    decoding="async"
+    className="w-full"
+  />
+  <FramedImage
+    src="/images/blog/poc-library/image33.webp"
+    alt="万兆线缆 3"
+    width={1400}
+    height={1050}
+    caption="万兆线缆 3"
+    loading="lazy"
+    decoding="async"
+    className="w-full"
+  />
+  <FramedImage
+    src="/images/blog/poc-library/image34.webp"
+    alt="万兆线缆 4"
+    width={1400}
+    height={1050}
+    caption="万兆线缆 4"
+    loading="lazy"
+    decoding="async"
+    className="w-full"
+  />
+</div>
+
+#### 1.15 InfiniBand 线（100GB）
+
+QSFP28 接头的 IB 专用 DAC 铜缆或者 IB 光纤，原生跑 InfiniBand 协议，配套原生 IB 网卡、IB 交换机。硬件底层支持 IB RDMA，延迟极低、带宽稳定，是 HPC 高性能计算、AI 大模型训练集群主流组网线缆；注意：不能直接在纯以太网链路使用，PN型号应该是MCP1600-E 开头
+
+E 开头 DAC（MCP1600Exxx）：IB 专用 DAC，用于 InfiniBand 原生 RDMA 组网；硬件虽可物理连通以太网，但未适配以太网 FEC 规范，不建议用于 RoCE。
+
+| 型号            | 说明                                |
+| --------------- | ----------------------------------- |
+| MCP1600-E00A    | 0.5m，无源铜缆，EDR 100G，LSZH 外皮 |
+| MCP1600-E001    | 1m                                  |
+| MCP1600-E01A    | 1.5m                                |
+| MCP1600-E002    | 2m                                  |
+| MCP1600-E02A    | 2.5m                                |
+| MCP1600-E003    | 3m                                  |
+| MCP1600-E004E26 | 4m                                  |
+| MCP1600-E005E26 | 5m                                  |
+
+<div className="not-typeset my-6 grid grid-cols-2 gap-3 sm:grid-cols-2">
+  <FramedImage
+    src="/images/blog/poc-library/image35.webp"
+    alt="InfiniBand 线 1"
+    width={1400}
+    height={1050}
+    caption="InfiniBand 线 1"
+    loading="lazy"
+    decoding="async"
+    className="w-full"
+  />
+  <FramedImage
+    src="/images/blog/poc-library/image36.webp"
+    alt="InfiniBand 线 2"
+    width={1400}
+    height={1050}
+    caption="InfiniBand 线 2"
+    loading="lazy"
+    decoding="async"
+    className="w-full"
+  />
+  <FramedImage
+    src="/images/blog/poc-library/image37.webp"
+    alt="InfiniBand 线 3"
+    width={1400}
+    height={1050}
+    caption="InfiniBand 线 3"
+    loading="lazy"
+    decoding="async"
+    className="w-full"
+  />
+  <FramedImage
+    src="/images/blog/poc-library/image38.webp"
+    alt="InfiniBand 线 4"
+    width={1400}
+    height={1050}
+    caption="InfiniBand 线 4"
+    loading="lazy"
+    decoding="async"
+    className="w-full"
+  />
+</div>
+
+#### 1.16 RoCE 线缆（以太网 100GB）
+
+QSFP28 接口有源 DAC 铜缆，属于以太网链路线缆，搭配 MCX516A-CCAT 这类 RoCE EN 以太网卡。链路底层是以太网，上层跑 RoCE v2（RDMA over Ethernet），具备 RDMA 低延迟特性；适合机柜内部短距离 100G 高速存储、AI 集群互联，不需要光模块。
+
+注意：ROCE线缆和Infiniband线的外观一致，肉眼无法分辨，可通过外壳P/N号识别：E 头给 IB，C 头给以太网 RoCE。详细知识可查看链接：PB_MCP1600-Cxxx_100GbE_QSFP28_DAC.pdf PB_MCP1600-Exxx_100Gbps_QSFP28_DAC.pdf
+
+<div className="not-typeset my-6 grid grid-cols-2 gap-3 sm:grid-cols-2">
+  <FramedImage
+    src="/images/blog/poc-library/image39.webp"
+    alt="RoCE 线缆 1"
+    width={1400}
+    height={1050}
+    caption="RoCE 线缆 1"
+    loading="lazy"
+    decoding="async"
+    className="w-full"
+  />
+  <FramedImage
+    src="/images/blog/poc-library/image40.webp"
+    alt="RoCE 线缆 2"
+    width={1400}
+    height={1050}
+    caption="RoCE 线缆 2"
+    loading="lazy"
+    decoding="async"
+    className="w-full"
+  />
+  <FramedImage
+    src="/images/blog/poc-library/image41.webp"
+    alt="RoCE 线缆 3"
+    width={1400}
+    height={1050}
+    caption="RoCE 线缆 3"
+    loading="lazy"
+    decoding="async"
+    className="w-full"
+  />
+  <FramedImage
+    src="/images/blog/poc-library/image42.webp"
+    alt="RoCE 线缆 4"
+    width={1400}
+    height={1050}
+    caption="RoCE 线缆 4"
+    loading="lazy"
+    decoding="async"
+    className="w-full"
+  />
+</div>
+
+#### 1.17 光纤 RoCE 线缆（以太网 100GB）
+
+由 100G 光模块 + 光纤跳线组合，链路为以太网，承载 RoCE v2 协议。相比 DAC 铜缆，传输距离更远，支持跨机柜、跨机房远距离组网，用于长距离的 100G 高速 RoCE 存储集群、AI 算力互联。
+
+<div className="not-typeset my-6 grid grid-cols-2 gap-3 sm:grid-cols-3">
+  <FramedImage
+    src="/images/blog/poc-library/image43.webp"
+    alt="光纤 RoCE 线缆 1"
+    width={1400}
+    height={1050}
+    caption="光纤 RoCE 线缆 1"
+    loading="lazy"
+    decoding="async"
+    className="w-full"
+  />
+  <FramedImage
+    src="/images/blog/poc-library/image44.webp"
+    alt="光纤 RoCE 线缆 2"
+    width={1400}
+    height={1050}
+    caption="光纤 RoCE 线缆 2"
+    loading="lazy"
+    decoding="async"
+    className="w-full"
+  />
+  <FramedImage
+    src="/images/blog/poc-library/image45.webp"
+    alt="光纤 RoCE 线缆 3"
+    width={1400}
+    height={1050}
+    caption="光纤 RoCE 线缆 3"
+    loading="lazy"
+    decoding="async"
+    className="w-full"
+  />
+</div>
+
+#### 1.18 LC-LC 与 MPO 光纤跳线
+
+LC-LC 光纤跳线两端为 LC 方形小接头，双芯成对收发，黄色外皮为单模光纤，适配 1310nm 波长，衰减低、传输距离远，搭配光模块承载以太网、RoCE 高速链路；MPO 跳线为多芯集成接头，青绿色外皮为多模光纤，适用于 100G 并行高速互联，多用于机房高密度集群布线。
+
+<div className="not-typeset my-6 grid grid-cols-2 gap-3 sm:grid-cols-2">
+  <FramedImage
+    src="/images/blog/poc-library/image46.webp"
+    alt="LC-LC 光纤跳线 1"
+    width={1400}
+    height={1050}
+    caption="LC-LC 光纤跳线 1"
+    loading="lazy"
+    decoding="async"
+    className="w-full"
+  />
+  <FramedImage
+    src="/images/blog/poc-library/image47.webp"
+    alt="LC-LC 光纤跳线 2"
+    width={1400}
+    height={1050}
+    caption="LC-LC 光纤跳线 2"
+    loading="lazy"
+    decoding="async"
+    className="w-full"
+  />
+  <FramedImage
+    src="/images/blog/poc-library/image48.webp"
+    alt="MPO 光纤跳线 1"
+    width={1400}
+    height={1050}
+    caption="MPO 光纤跳线 1"
+    loading="lazy"
+    decoding="async"
+    className="w-full"
+  />
+  <FramedImage
+    src="/images/blog/poc-library/image49.webp"
+    alt="MPO 光纤跳线 2"
+    width={1400}
+    height={1050}
+    caption="MPO 光纤跳线 2"
+    loading="lazy"
+    decoding="async"
+    className="w-full"
+  />
+</div>
+
+### POC 库发货及回收流程
+
+查看企业微信以及项目群中的poc设备借用申请，硬撑同学会给出硬件的详细配置清单，需要根据配置清单找到对应的设备以及配件，配置清单格式如下：
+
+<FramedImage
+  src="/images/blog/poc-library/image50.webp"
+  alt="POC 配置清单"
+  width={1400}
+  height={317}
+  caption="POC 配置清单"
+  loading="lazy"
+  decoding="async"
+  className="w-full"
+/>
+
+找到对应设备及配件后，在资产共享文件夹中新建一个文件夹，命名为当天日期，然后创建一个excel文档，在excel文档中，使用扫码枪对设备以及配件逐个扫码出库。
+
+<div className="not-typeset my-6 grid grid-cols-2 gap-3 sm:grid-cols-2">
+  <FramedImage
+    src="/images/blog/poc-library/image51.webp"
+    alt="资产共享文件夹中新建日期文件夹"
+    width={1400}
+    height={484}
+    caption="资产共享文件夹中新建日期文件夹"
+    loading="lazy"
+    decoding="async"
+    className="w-full"
+  />
+  <FramedImage
+    src="/images/blog/poc-library/image52.webp"
+    alt="扫码出库 Excel 表"
+    width={1400}
+    height={572}
+    caption="扫码出库 Excel 表"
+    loading="lazy"
+    decoding="async"
+    className="w-full"
+  />
+</div>
+
+（注意：使用扫码枪，输入法应该设置为英文）扫码完成后，将设备及配件交给交付同学，然后及时更新资产台账中的设备及配件状态，确保台账信息与实际库存一致。
+
+交付同学领用完设备并且在机房测试完毕后，需要将设备发货到客户现场进行测试，需要使用跨越速运小程序下单（可联系行政开通跨越物流企业月结账号），发货地址为：浙江省杭州市滨江区长河街道滨安路1190号智慧中心A座B2地下室D区仓库杭州沃趣， 收货地址可在poc项目群中获取。跨越速运具体操作如下：
+
+<div className="not-typeset my-6 grid grid-cols-2 gap-3 sm:grid-cols-2">
+  <FramedImage
+    src="/images/blog/poc-library/image53.webp"
+    alt="跨越速运小程序下单界面 1"
+    width={323}
+    height={507}
+    caption="跨越速运小程序下单界面 1"
+    loading="lazy"
+    decoding="async"
+    className="w-full"
+  />
+  <FramedImage
+    src="/images/blog/poc-library/image54.webp"
+    alt="跨越速运小程序下单界面 2"
+    width={853}
+    height={923}
+    caption="跨越速运小程序下单界面 2"
+    loading="lazy"
+    decoding="async"
+    className="w-full"
+  />
+</div>
+
+POC设备从杭州沃趣发出，一般需要制作并打印货物签收单，随设备一同寄出，以便客户现场签收确认。货物签收单需包含设备清单、数量、项目名称及客户签收栏，打印两份，一份随货发出，一份留存备查。货物签收单模板如下：
+
+<div className="not-typeset my-6 grid grid-cols-2 gap-3 sm:grid-cols-2">
+  <FramedImage
+    src="/images/blog/poc-library/image55.webp"
+    alt="货物签收单模板 1"
+    width={1400}
+    height={558}
+    caption="货物签收单模板 1"
+    loading="lazy"
+    decoding="async"
+    className="w-full"
+  />
+  <FramedImage
+    src="/images/blog/poc-library/image56.webp"
+    alt="货物签收单模板 2"
+    width={680}
+    height={799}
+    caption="货物签收单模板 2"
+    loading="lazy"
+    decoding="async"
+    className="w-full"
+  />
+</div>
+
+POC项目在客户现场测试完毕，需要将设备发回到公司，需要及时关注项目群中的通知，使用跨越速运小程序进行下单，寄件地址为客户现场地址，收件地址为公司地址（杭州沃趣），设备发回到公司后，用小板车将航空箱拉到机房，拆箱取出设备，新建excel文件，对设备及配件逐个扫码，核对设备及配件是否齐全，确认无误后，将设备及配件放回原库位，并及时更新资产台账中的设备及配件状态。
+
+## 办公资产相关
+
+### 办公资产领用、借用、归还流程
+
+办公资产台账可在资产共享文件夹查看：
+
+<div className="not-typeset my-6 grid grid-cols-2 gap-3 sm:grid-cols-2">
+  <FramedImage
+    src="/images/blog/poc-library/image57.webp"
+    alt="办公资产台账 1"
+    width={1022}
+    height={706}
+    caption="办公资产台账 1"
+    loading="lazy"
+    decoding="async"
+    className="w-full"
+  />
+  <FramedImage
+    src="/images/blog/poc-library/image58.webp"
+    alt="办公资产台账 2"
+    width={640}
+    height={806}
+    caption="办公资产台账 2"
+    loading="lazy"
+    decoding="async"
+    className="w-full"
+  />
+</div>
+
+当员工发起办公资产领用需求时，物料专员应在1个工作日内完成交付，按以下步骤操作：
+
+#### 申请人发起申请
+
+员工登录企业微信，进入「工作台」，点击「公司资产领用流程」，填写领用申请表单，包括：申请人、部门、资产类型、规格、数量、用途/需求说明等，提交申请。
+
+<div className="not-typeset my-6 grid grid-cols-2 gap-3 sm:grid-cols-2">
+  <FramedImage
+    src="/images/blog/poc-library/image59.webp"
+    alt="企业微信资产领用流程 1"
+    width={286}
+    height={635}
+    caption="企业微信资产领用流程 1"
+    loading="lazy"
+    decoding="async"
+    className="w-full"
+  />
+  <FramedImage
+    src="/images/blog/poc-library/image60.webp"
+    alt="企业微信资产领用流程 2"
+    width={284}
+    height={631}
+    caption="企业微信资产领用流程 2"
+    loading="lazy"
+    decoding="async"
+    className="w-full"
+  />
+</div>
+
+#### 审批与库存核对
+
+先由申请人所在部门负责人完成审批，审核需求真实性、必要性；再由资产管理员审批，并在《办公资产台账》中核对库存资产是否充足、型号/SN码/资产编码/配套配件是否可用。
+
+#### 按需求备货
+
+按申请整理主机、电源、键鼠、显示屏、连接线等全套配件，核对型号、SN码、资产编码、数量、外观，必要时拍照留档。
+
+#### 现场/快递交付资产
+
+现场交付： 打印附件1《办公资产领用确认单》（如公司现用名称为“办公资产借用确认单”，建议统一改为“领用确认单”），领用人现场核对后签名确认领用。
+
+快递交付： 打包办公资产并寄出，记录快递单号；寄出后在工作群同步单号，收件人签收后回传签收记录/照片，作为签收凭证。贵重资产建议保价。
+
+#### 更新台账
+
+根据《办公资产领用确认单》或快递签收记录办理出库，更新《办公资产领用台账》，记录领用人、部门、资产编码、SN、领用日期、交付方式、快递单号，标记状态为「已领用」。
+
+## 礼品库相关
+
+企业微信审批员工礼品领用申请，根据员工提交的需要领用的礼品类型和数量，到礼品库找到礼品，拍照记录
+
+礼品领用以及礼品库存台账可在资产共享文件夹中查看，员工领用礼品后，及时添加礼品领用记录和更新礼品库存数量。
+
+可在 [礼品库在线表格](https://doc.weixin.qq.com/smartsheet/s3_AcEADAYxAEsCNDapmYGLBSraYyMRz?scode=AE4AcweDAAcgqz19Ff) 中更新。
+
+<FramedImage
+  src="/images/blog/poc-library/image61.webp"
+  alt="礼品库在线表格"
+  width={1400}
+  height={463}
+  caption="礼品库在线表格"
+  loading="lazy"
+  decoding="async"
+  className="w-full"
+/>
