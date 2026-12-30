@@ -102,7 +102,7 @@ export function ProjectItem({
 
             {period && (
               <dl className="text-sm text-muted-foreground">
-                <dt className="sr-only">Period</dt>
+                <dt className="sr-only">时间</dt>
                 <dd className="flex items-center gap-0.5">
                   <span>{period.start}</span>
                   {!isSinglePeriod && (
@@ -111,7 +111,7 @@ export function ProjectItem({
                       {isOngoing ? (
                         <InfinityIcon
                           className="size-4.5 translate-y-[0.5px]"
-                          aria-label="Present"
+                          aria-label="至今"
                         />
                       ) : (
                         <span>{period.end}</span>
@@ -140,12 +140,12 @@ export function ProjectItem({
                     <span className="tabular-nums">
                       {formatCompactNumber(stargazersCount).toLowerCase()}
                     </span>
-                    <span className="sr-only">GitHub stars</span>
+                    <span className="sr-only">GitHub 星标</span>
                   </a>
                 }
               />
               <TooltipContent className="tabular-nums">
-                {formatNumber(stargazersCount)} stars on GitHub
+                {formatNumber(stargazersCount)} 个 GitHub 星标
               </TooltipContent>
             </Tooltip>
           )}
@@ -167,13 +167,12 @@ export function ProjectItem({
                     <span className="tabular-nums">
                       {formatCompactNumber(hfDownloads).toLowerCase()}
                     </span>
-                    <span className="sr-only">Hugging Face downloads</span>
+                    <span className="sr-only">Hugging Face 下载量</span>
                   </a>
                 }
               />
               <TooltipContent className="tabular-nums">
-                {formatNumber(hfDownloads)} downloads on Hugging Face (last 30
-                days)
+                Hugging Face 最近 30 天 {formatNumber(hfDownloads)} 次下载
               </TooltipContent>
             </Tooltip>
           )}
@@ -187,14 +186,14 @@ export function ProjectItem({
                     href={addQueryParams(project.link, UTM_PARAMS)}
                     target="_blank"
                     rel="noopener"
-                    aria-label="Open project"
+                    aria-label="打开项目"
                   >
                     <LinkIcon className="pointer-events-none size-4" />
                   </a>
                 }
               />
               <TooltipContent>
-                <p>Open project</p>
+                <p>打开项目</p>
               </TooltipContent>
             </Tooltip>
           )}

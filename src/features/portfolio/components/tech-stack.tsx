@@ -15,7 +15,7 @@ export function TechStack() {
     <Panel id={ID}>
       <PanelHeader>
         <PanelTitle>
-          <a href={`#${ID}`}>Stack</a>
+          <a href={`#${ID}`}>技术栈</a>
           <PanelTitleCopy id={ID} />
         </PanelTitle>
       </PanelHeader>

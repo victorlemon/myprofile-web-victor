@@ -117,7 +117,7 @@ export function SpinPhone() {
       </div>
 
       <figcaption className="relative flex items-center justify-between gap-3 border-t border-dashed border-line px-4 py-2.5 font-mono text-[11px] tracking-wide text-muted-foreground sm:px-6">
-        <span>Fig. 2 — Mobile</span>
+        <span>手机端</span>
         <span aria-hidden>844 × 475</span>
       </figcaption>
     </figure>

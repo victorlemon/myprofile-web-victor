@@ -115,7 +115,7 @@ function getPageJsonLd(doc: Doc): WithContext<PageSchema> {
     isPartOf: {
       "@type": "Blog",
       "@id": absoluteUrl("/blog"),
-      name: "Blog",
+      name: "博客",
       url: absoluteUrl("/blog"),
     },
   }
@@ -141,11 +141,11 @@ export default async function Page({ params }: PageProps<"/blog/[slug]">) {
       <JsonLdScript
         data={jsonLdBreadcrumbList([
           {
-            name: "Home",
+            name: "首页",
             href: "/",
           },
           {
-            name: "Blog",
+            name: "博客",
             href: "/blog",
           },
           {
@@ -173,7 +173,7 @@ export default async function Page({ params }: PageProps<"/blog/[slug]">) {
               render={
                 <Link href="/blog">
                   <ArrowLeftIcon />
-                  Blog
+                  博客
                 </Link>
               }
             />
@@ -200,7 +200,7 @@ export default async function Page({ params }: PageProps<"/blog/[slug]">) {
                         render={
                           <Link
                             href={`/blog/${previous.slug}`}
-                            aria-label="Previous post"
+                            aria-label="上一篇文章"
                           >
                             <ArrowLeftIcon />
                           </Link>
@@ -210,7 +210,7 @@ export default async function Page({ params }: PageProps<"/blog/[slug]">) {
                   />
                   <TooltipContent className="pr-2 pl-3">
                     <div className="flex items-center gap-3">
-                      Previous post
+                      上一篇文章
                       <Kbd>
                         <ArrowLeftIcon />
                       </Kbd>
@@ -231,7 +231,7 @@ export default async function Page({ params }: PageProps<"/blog/[slug]">) {
                         render={
                           <Link
                             href={`/blog/${next.slug}`}
-                            aria-label="Next post"
+                            aria-label="下一篇文章"
                           >
                             <ArrowRightIcon />
                           </Link>
@@ -241,7 +241,7 @@ export default async function Page({ params }: PageProps<"/blog/[slug]">) {
                   />
                   <TooltipContent className="pr-2 pl-3">
                     <div className="flex items-center gap-3">
-                      Next post
+                      下一篇文章
                       <Kbd>
                         <ArrowRightIcon />
                       </Kbd>

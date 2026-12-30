@@ -16,8 +16,8 @@ import { PostListWithSearch } from "@/features/blog/components/post-list-with-se
 import { PostSearchInput } from "@/features/blog/components/post-search-input"
 import { getBlogPosts } from "@/features/doc/data/documents"
 
-const title = "Blog"
-const description = "Stories, milestones, and things I learn along the way."
+const title = "博客"
+const description = "记录项目、里程碑和一路上的学习。"
 
 const ogImage = `/og/simple?title=${encodeURIComponent(title)}&description=${encodeURIComponent(description)}`
 
@@ -77,11 +77,11 @@ export default function Page() {
       <JsonLdScript
         data={jsonLdBreadcrumbList([
           {
-            name: "Home",
+            name: "首页",
             href: "/",
           },
           {
-            name: "Blog",
+            name: "博客",
             href: "/blog",
           },
         ])}
@@ -89,17 +89,15 @@ export default function Page() {
 
       <div className="min-h-svh">
         <PageHeading>
-          <PageHeadingTagline>Blog</PageHeadingTagline>
-          <PageHeadingTitle>
-            Stories, milestones, and things I learn along the way.
-          </PageHeadingTitle>
+          <PageHeadingTagline>博客</PageHeadingTagline>
+          <PageHeadingTitle>记录项目、里程碑和一路上的学习。</PageHeadingTitle>
         </PageHeading>
 
         <div className="h-4" />
 
         {allPosts.length === 0 ? (
           <div className="screen-line-top screen-line-bottom px-4 py-12 text-center text-sm text-muted-foreground">
-            No posts yet.
+            还没有文章。
           </div>
         ) : (
           <>

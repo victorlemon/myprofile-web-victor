@@ -94,11 +94,11 @@ function clockHandsPath(hour: number, minute: number) {
 function computeClock(timeZone: string) {
   const now = new Date()
 
-  const time = new Intl.DateTimeFormat("en-US", {
+  const time = new Intl.DateTimeFormat("en-GB", {
     timeZone,
     hour: "2-digit",
     minute: "2-digit",
-    hour12: true,
+    hourCycle: "h23",
   }).format(now)
   const hour = parseInt(time, 10)
   const minute = parseInt(time.slice(3), 10)
@@ -113,8 +113,8 @@ function computeClock(timeZone: string) {
   const hoursDiff = Math.abs(targetOffset - viewerOffset) / 60
   const diff =
     hoursDiff < 1
-      ? " // same time"
-      : ` // ${Math.floor(hoursDiff)}h ${targetOffset > viewerOffset ? "ahead" : "behind"}`
+      ? " // 与本地相同"
+      : ` // 比本地${targetOffset > viewerOffset ? "快" : "慢"} ${Math.floor(hoursDiff)} 小时`
 
   return { time, hour, minute, diff }
 }

@@ -42,7 +42,7 @@ export function PhoneItem({ phoneNumberB64 }: PhoneItemProps) {
       },
     })
     success()
-    toast.add({ type: "success", title: "Phone number copied" })
+    toast.add({ type: "success", title: "电话号码已复制" })
   })
 
   return (

@@ -46,11 +46,11 @@ export function DocShareMenu({ title, url }: { title: string; url: string }) {
         <DropdownMenuItem
           onClick={() => {
             copyText(absoluteUrl)
-            toast.add({ type: "success", title: "Link copied" })
+            toast.add({ type: "success", title: "链接已复制" })
           }}
         >
           <LinkIcon />
-          Copy link
+          复制链接
         </DropdownMenuItem>
 
         <DropdownMenuItem
@@ -63,7 +63,7 @@ export function DocShareMenu({ title, url }: { title: string; url: string }) {
           }
         >
           <XIcon />
-          Share on X
+          分享到 X
         </DropdownMenuItem>
 
         <DropdownMenuItem
@@ -76,7 +76,7 @@ export function DocShareMenu({ title, url }: { title: string; url: string }) {
           }
         >
           <LinkedInIcon />
-          Share on LinkedIn
+          分享到 LinkedIn
         </DropdownMenuItem>
 
         {typeof navigator !== "undefined" && "share" in navigator && (
@@ -87,7 +87,7 @@ export function DocShareMenu({ title, url }: { title: string; url: string }) {
             }}
           >
             <EllipsisIcon />
-            Other app
+            其他应用
           </DropdownMenuItem>
         )}
       </DropdownMenuContent>

@@ -27,7 +27,7 @@ export function Blog() {
     <Panel id={ID}>
       <PanelHeader>
         <PanelTitle>
-          <a href={`#${ID}`}>Blog</a>
+          <a href={`#${ID}`}>博客</a>
           <PanelTitleSup>({allPosts.length})</PanelTitleSup>
           <PanelTitleCopy id={ID} />
         </PanelTitle>
@@ -67,7 +67,7 @@ export function Blog() {
           nativeButton={false}
           render={<Link href="/blog" />}
         >
-          All posts
+          全部文章
           <ArrowRightIcon />
         </Button>
       </div>

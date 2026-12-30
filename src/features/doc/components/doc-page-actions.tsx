@@ -80,7 +80,7 @@ export function LLMCopyButton({ markdownUrl }: { markdownUrl: string }) {
       className="h-7 gap-1.5 border-none px-2 text-[0.8125rem] active:scale-none"
       variant="secondary"
       size="sm"
-      aria-label="Copy page"
+      aria-label="复制页面"
       aria-busy={isCopying}
       disabled={isCopying}
       onClick={handleCopy}
@@ -91,7 +91,7 @@ export function LLMCopyButton({ markdownUrl }: { markdownUrl: string }) {
         doneIcon={<IconCheck />}
         errorIcon={<IconX />}
       />
-      <span className="max-[28rem]:hidden">Copy page</span>
+      <span className="max-[28rem]:hidden">复制页面</span>
     </Button>
   )
 }
@@ -124,12 +124,12 @@ export function ViewOptions({
 
     const _items = [
       {
-        title: "View as Markdown",
+        title: "查看 Markdown",
         href: fullMarkdownUrl,
         icon: MarkdownIcon,
       },
       {
-        title: "Open in ChatGPT",
+        title: "在 ChatGPT 中打开",
         href: `https://chatgpt.com/?${new URLSearchParams({
           hints: "search",
           q,
@@ -137,28 +137,28 @@ export function ViewOptions({
         icon: OpenAIIcon,
       },
       {
-        title: "Open in Claude",
+        title: "在 Claude 中打开",
         href: `https://claude.ai/new?${new URLSearchParams({
           q,
         })}`,
         icon: ClaudeIcon,
       },
       {
-        title: "Open in Cursor",
+        title: "在 Cursor 中打开",
         href: `https://cursor.com/link/prompt?${new URLSearchParams({
           text: q,
         })}`,
         icon: CursorIcon,
       },
       {
-        title: "Open in Grok",
+        title: "在 Grok 中打开",
         href: `https://grok.com/?${new URLSearchParams({
           q,
         })}`,
         icon: GrokIcon,
       },
       {
-        title: "Open in Scira AI",
+        title: "在 Scira AI 中打开",
         href: `https://scira.ai/?${new URLSearchParams({
           q,
         })}`,
@@ -168,7 +168,7 @@ export function ViewOptions({
 
     if (isComponent) {
       _items.splice(1, 0, {
-        title: "Open in v0",
+        title: "在 v0 中打开",
         href: `https://v0.app/?${new URLSearchParams({
           q,
         })}`,
@@ -182,7 +182,7 @@ export function ViewOptions({
   return (
     <DropdownMenu>
       <DropdownMenuTrigger
-        aria-label="View Options"
+        aria-label="查看选项"
         render={
           <Button
             className="size-7 border-none active:scale-none"

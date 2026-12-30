@@ -19,9 +19,7 @@ export function CommandMenuTrigger({
     >
       <SearchIcon />
 
-      <span className="font-sans text-sm/4 font-medium sm:sr-only">
-        Search…
-      </span>
+      <span className="font-sans text-sm/4 font-medium sm:sr-only">搜索…</span>
 
       {/* Tablets rarely have a keyboard, and the header has no room for the
       hint until md. */}

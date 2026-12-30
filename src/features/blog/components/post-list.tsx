@@ -29,7 +29,7 @@ export function PostList({ posts }: { posts: Doc[] }) {
 
         {posts.length === 0 && (
           <li className="screen-line-top screen-line-bottom p-4">
-            <p className="font-mono text-sm">No posts found.</p>
+            <p className="font-mono text-sm">没有找到文章。</p>
           </li>
         )}
       </ul>

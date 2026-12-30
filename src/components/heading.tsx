@@ -39,7 +39,7 @@ export function Heading<T extends HeadingTypes = "h1">({
         variant="ghost"
         text={() => createHeadingUrl(props.id || "")}
         idleIcon={<LinkIcon />}
-        aria-label="Copy link to section"
+        aria-label="复制本节链接"
       />
     </Comp>
   )

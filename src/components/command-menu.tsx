@@ -1,9 +1,7 @@
 "use client"
 
 import React, { useCallback, useEffect, useMemo, useState } from "react"
-import { copyToClipboardWithEvent } from "@/utils/copy"
 import { useRouter } from "@bprogress/next/app"
-import { useTiks } from "@rexa-developer/tiks/react"
 import {
   AwardIcon,
   BookmarkIcon,
@@ -11,16 +9,12 @@ import {
   BriefcaseBusinessIcon,
   ClockIcon,
   CornerDownLeftIcon,
-  DownloadIcon,
-  FileTextIcon,
   GraduationCapIcon,
   LayersIcon,
   MonitorIcon,
   MoonStarIcon,
-  RssIcon,
   SunMediumIcon,
   TextInitialIcon,
-  TypeIcon,
 } from "lucide-react"
 import { useTheme } from "next-themes"
 import { useHotkeys } from "react-hotkeys-hook"
@@ -38,7 +32,6 @@ import {
   CommandList,
   CommandShortcut,
 } from "@/components/ui/command"
-import { toast } from "@/components/ui/toast"
 import { trackBookmarkClick } from "@/features/bookmark/lib/analytics"
 import { getBookmarkExternalHref } from "@/features/bookmark/lib/bookmark-link"
 import type { BookmarkPreview } from "@/features/bookmark/types"
@@ -47,10 +40,10 @@ import { SOCIAL_ICONS } from "@/features/portfolio/components/social-link-icons"
 import { SOCIAL_LINKS } from "@/features/portfolio/data/social-links"
 import type { PortfolioSection } from "@/features/portfolio/types/sections"
 
-import { VictorMark, getMarkSVG, getWordmarkSVG } from "./victor-brand"
 import { CommandMenuTrigger } from "./command-menu-trigger"
 import { NewsIcon } from "./icons"
 import { Kbd } from "./ui/kbd"
+import { VictorMark } from "./victor-brand"
 
 type CommandKind = "command" | "page" | "link" | "bookmark"
 
@@ -95,29 +88,6 @@ const SOCIAL_LINK_ITEMS: CommandLinkItem[] = SOCIAL_LINKS.map((item) => ({
   openInNewTab: true,
 }))
 
-const OTHER_LINK_ITEMS: CommandLinkItem[] = [
-  {
-    title: "Download vCard",
-    href: "/vcard",
-    kind: "command",
-    icon: <DownloadIcon />,
-  },
-  {
-    title: "llms.txt",
-    href: "/llms.txt",
-    kind: "link",
-    icon: <FileTextIcon />,
-    openInNewTab: true,
-  },
-  {
-    title: "RSS Feed",
-    href: "/rss",
-    kind: "link",
-    icon: <RssIcon />,
-    openInNewTab: true,
-  },
-]
-
 export type CommandMenuProps = {
   docs: DocPreview[]
   bookmarks: BookmarkPreview[]
@@ -143,8 +113,6 @@ export function CommandMenu({
     useState<CommandKind | null>(null)
 
   const [click] = useClickSound()
-
-  const { success: tiksSuccess } = useTiks()
 
   useHotkeys(
     "mod+k, slash",
@@ -187,22 +155,6 @@ export function CommandMenu({
       }
     },
     [router]
-  )
-
-  const handleCopyText = useCallback(
-    (text: string, message: string) => {
-      setOpen(false)
-      copyToClipboardWithEvent(text, {
-        name: "command_menu_action",
-        properties: {
-          action: "copy",
-          text: text,
-        },
-      })
-      toast.add({ type: "success", title: message })
-      tiksSuccess()
-    },
-    [tiksSuccess]
   )
 
   const createThemeHandler = useCallback(
@@ -253,7 +205,7 @@ export function CommandMenu({
     }
 
     return (
-      <CommandGroup heading="Bookmarks">
+      <CommandGroup heading="书签">
         {bookmarks.map((bookmark) => {
           return (
             <CommandMenuItem
@@ -307,24 +259,24 @@ export function CommandMenu({
 
         <div className="rounded-xl bg-background ring-1 ring-border">
           <CommandList className="min-h-80 scroll-fade">
-            <CommandEmpty>No results found.</CommandEmpty>
+            <CommandEmpty>没有找到结果。</CommandEmpty>
 
             <CommandLinkGroup
-              heading="Menu"
+              heading="导航"
               links={MENU_LINKS}
               onLinkHighlight={handleLinkHighlight}
               onLinkSelect={handleOpenLink}
             />
 
             <CommandLinkGroup
-              heading="Portfolio"
+              heading="个人主页"
               links={portfolioLinks}
               onLinkHighlight={handleLinkHighlight}
               onLinkSelect={handleOpenLink}
             />
 
             <CommandLinkGroup
-              heading="Blog"
+              heading="博客"
               links={blogLinks}
               fallbackIcon={<NewsIcon />}
               onLinkHighlight={handleLinkHighlight}
@@ -334,42 +286,20 @@ export function CommandMenu({
             {bookmarksGroup}
 
             <CommandLinkGroup
-              heading="Social Links"
+              heading="社交链接"
               links={SOCIAL_LINK_ITEMS}
               onLinkHighlight={handleLinkHighlight}
               onLinkSelect={handleOpenLink}
             />
 
-            <CommandGroup heading="Brand Assets">
-              <CommandMenuItem
-                onHighlight={handleCommandHighlight}
-                onSelect={() => {
-                  handleCopyText(getMarkSVG(), "Mark as SVG copied")
-                }}
-              >
-                <VictorMark />
-                Copy Mark as SVG
-              </CommandMenuItem>
-
-              <CommandMenuItem
-                onHighlight={handleCommandHighlight}
-                onSelect={() => {
-                  handleCopyText(getWordmarkSVG(), "Logotype as SVG copied")
-                }}
-              >
-                <TypeIcon />
-                Copy Logotype as SVG
-              </CommandMenuItem>
-            </CommandGroup>
-
-            <CommandGroup heading="Theme">
+            <CommandGroup heading="主题">
               <CommandMenuItem
                 keywords={["theme"]}
                 onHighlight={handleCommandHighlight}
                 onSelect={createThemeHandler("light")}
               >
                 <SunMediumIcon />
-                Light
+                浅色
               </CommandMenuItem>
               <CommandMenuItem
                 keywords={["theme"]}
@@ -377,7 +307,7 @@ export function CommandMenu({
                 onSelect={createThemeHandler("dark")}
               >
                 <MoonStarIcon />
-                Dark
+                深色
               </CommandMenuItem>
               <CommandMenuItem
                 keywords={["theme"]}
@@ -385,16 +315,9 @@ export function CommandMenu({
                 onSelect={createThemeHandler("system")}
               >
                 <MonitorIcon />
-                System
+                跟随系统
               </CommandMenuItem>
             </CommandGroup>
-
-            <CommandLinkGroup
-              heading="Other"
-              links={OTHER_LINK_ITEMS}
-              onLinkHighlight={handleLinkHighlight}
-              onLinkSelect={handleOpenLink}
-            />
           </CommandList>
         </div>
 
@@ -427,7 +350,7 @@ function CommandMenuInput() {
 
   return (
     <CommandInput
-      placeholder="Type a command or search…"
+      placeholder="输入命令或搜索…"
       value={searchValue}
       onValueChange={setSearchValue}
     />
@@ -514,10 +437,10 @@ function CommandLinkGroup({
 }
 
 const ENTER_ACTION_LABELS: Record<CommandKind, string> = {
-  command: "Run command",
-  page: "Go to page",
-  link: "Open link",
-  bookmark: "Open bookmark",
+  command: "运行命令",
+  page: "前往页面",
+  link: "打开链接",
+  bookmark: "打开书签",
 }
 
 function CommandMenuFooter({

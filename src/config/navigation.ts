@@ -8,14 +8,14 @@ type SiteNavItem = NavItem<Route> & {
 }
 
 const PAGES: SiteNavItem[] = [
-  { title: "Blog", href: "/blog", shortcut: "GL" },
-  { title: "Now", href: "/now", shortcut: "GN" },
-  { title: "Bookmarks", href: "/bookmarks", shortcut: "GM" },
+  { title: "博客", href: "/blog", shortcut: "GL" },
+  { title: "近况", href: "/now", shortcut: "GN" },
+  { title: "书签", href: "/bookmarks", shortcut: "GM" },
 ]
 
 // Template previews stay repo-only unless explicitly enabled (see features.ts).
 const TEMPLATE_NAV: SiteNavItem = {
-  title: "Templates",
+  title: "模板",
   href: "/templates",
   shortcut: "GT",
 }
@@ -26,6 +26,6 @@ export const MAIN_NAV: SiteNavItem[] = TEMPLATES_ENABLED
   : PAGES
 
 export const MOBILE_NAV: SiteNavItem[] = [
-  { title: "Home", href: "/", shortcut: "GH" },
+  { title: "首页", href: "/", shortcut: "GH" },
   ...MAIN_NAV,
 ]

@@ -19,15 +19,11 @@ export function ProfileHeader() {
         >
           <HandwrittenArrow className="-scale-y-100 -rotate-6" />
           <span className="ml-3 -rotate-6">
-            follows your cursor
+            跟随光标
             <span className="block" />
-            click for a sound
+            点击有声音
           </span>
         </HandwrittenNote>
-
-        <figcaption className="pointer-events-none absolute right-2 bottom-2 text-sm/none tracking-wide text-[color-mix(in_oklab,var(--muted-foreground)_60%,var(--background))] tabular-nums select-none sm:right-4 sm:bottom-4">
-          Fig. 1.
-        </figcaption>
       </figure>
 
       <div className="flex flex-col sm:row-span-2 sm:row-start-1">
@@ -37,14 +33,14 @@ export function ProfileHeader() {
               <img
                 className="block size-full rounded-[inherit] object-cover select-none dark:hidden"
                 src={USER.avatarSketch}
-                alt="Victor monogram"
+                alt="Victor 标志"
                 fetchPriority="high"
                 decoding="async"
               />
               <img
                 className="hidden size-full rounded-[inherit] object-cover select-none dark:block"
                 src={USER.avatar}
-                alt="Victor monogram"
+                alt="Victor 标志"
                 fetchPriority="high"
                 decoding="async"
               />

@@ -10,6 +10,15 @@ import type { BookmarkClickSurface } from "../lib/analytics"
 import { BookmarkCategory, type Bookmark } from "../types"
 import { BookmarkExternalLink } from "./bookmark-external-link"
 
+const CATEGORY_LABELS: Record<BookmarkCategory, string> = {
+  [BookmarkCategory.ARTICLE]: "文章",
+  [BookmarkCategory.COURSE]: "课程",
+  [BookmarkCategory.BOOK]: "书籍",
+  [BookmarkCategory.REFERENCE]: "参考",
+  [BookmarkCategory.UI_LIBRARY]: "UI 库",
+  [BookmarkCategory.SOFTWARE]: "软件",
+}
+
 export function BookmarkItem({
   className,
   bookmark,
@@ -45,7 +54,7 @@ export function BookmarkItem({
           {bookmark.author && (
             <>
               <div>
-                <dt className="sr-only">Author</dt>
+                <dt className="sr-only">作者</dt>
                 <dd>{bookmark.author}</dd>
               </div>
 
@@ -54,8 +63,8 @@ export function BookmarkItem({
           )}
 
           <div>
-            <dt className="sr-only">Category</dt>
-            <dd>{bookmark.category}</dd>
+            <dt className="sr-only">分类</dt>
+            <dd>{CATEGORY_LABELS[bookmark.category]}</dd>
           </div>
 
           {bookmark.bookmarkedAt && (
@@ -63,12 +72,12 @@ export function BookmarkItem({
               <MetaSeparator />
 
               <div>
-                <dt className="sr-only">Bookmarked on</dt>
+                <dt className="sr-only">收藏于</dt>
                 <dd>
                   <time
                     dateTime={new Date(bookmark.bookmarkedAt).toISOString()}
                   >
-                    {format(new Date(bookmark.bookmarkedAt), "d MMM yyyy")}
+                    {format(new Date(bookmark.bookmarkedAt), "yyyy年M月d日")}
                   </time>
                 </dd>
               </div>

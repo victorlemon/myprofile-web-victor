@@ -21,6 +21,27 @@ import {
 } from "@/registry/components/contribution-graph"
 import { SOCIAL } from "@/features/portfolio/data/social-links"
 
+const CONTRIBUTION_LABELS = {
+  months: [
+    "1月",
+    "2月",
+    "3月",
+    "4月",
+    "5月",
+    "6月",
+    "7月",
+    "8月",
+    "9月",
+    "10月",
+    "11月",
+    "12月",
+  ],
+  legend: {
+    less: "少",
+    more: "多",
+  },
+}
+
 export function GitHubContributionGraph({
   data,
   source,
@@ -46,6 +67,7 @@ export function GitHubContributionGraph({
         blockMargin={2}
         blockRadius={0}
         aria-label={title}
+        labels={CONTRIBUTION_LABELS}
       >
         <ContributionGraphCalendar
           className="px-4 **:data-[slot=month-labels]:text-muted-foreground"
@@ -79,9 +101,6 @@ export function GitHubContributionGraph({
           <ContributionGraphTotalCount>
             {({ totalCount }) => (
               <figcaption className="text-pretty tabular-nums">
-                <span className="mr-2 tracking-wide text-muted-foreground/80">
-                  Fig. 2.
-                </span>
                 {isGitHub ? (
                   <a
                     href={SOCIAL.github?.href}

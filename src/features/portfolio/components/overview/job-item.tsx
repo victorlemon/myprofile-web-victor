@@ -28,7 +28,7 @@ export function JobItem({
       <IntroItemIcon>{getJobIcon(title)}</IntroItemIcon>
 
       <IntroItemContent>
-        {title} <span aria-label="at">@</span>
+        {title} <span aria-label="于">@</span>
         <IntroItemLink
           className="ml-0.5 font-medium"
           {...(experienceId

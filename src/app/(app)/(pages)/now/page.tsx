@@ -10,7 +10,7 @@ import {
   PageHeadingTitle,
 } from "@/components/page-heading"
 
-const title = "Now"
+const title = "近况"
 const description = "我现在在做什么。"
 
 const ogImage = `/og/simple?title=${encodeURIComponent(title)}&description=${encodeURIComponent(description)}`
@@ -62,11 +62,11 @@ export default function NowPage() {
       <JsonLdScript
         data={jsonLdBreadcrumbList([
           {
-            name: "Home",
+            name: "首页",
             href: "/",
           },
           {
-            name: "Now",
+            name: "近况",
             href: "/now",
           },
         ])}
@@ -74,7 +74,7 @@ export default function NowPage() {
 
       <div>
         <PageHeading>
-          <PageHeadingTagline>Now</PageHeadingTagline>
+          <PageHeadingTagline>近况</PageHeadingTagline>
           <PageHeadingTitle>现在在做什么。</PageHeadingTitle>
           <PageHeadingDescription>
             更新于 {LAST_UPDATED}。

@@ -7,12 +7,12 @@ import {
 } from "../lib/search-params"
 
 const CATEGORY_LABELS: Record<BookmarkCategoryParam, string> = {
-  article: "Article",
-  course: "Course",
-  book: "Book",
-  reference: "Reference",
-  "ui-library": "UI Library",
-  software: "Software",
+  article: "文章",
+  course: "课程",
+  book: "书籍",
+  reference: "参考",
+  "ui-library": "UI 库",
+  software: "软件",
 }
 
 function FilterTab({
@@ -47,14 +47,14 @@ export function BookmarkFilters() {
         aria-labelledby="bookmark-category-filter-label"
       >
         <span id="bookmark-category-filter-label" className="sr-only">
-          Filter by category
+          按分类筛选
         </span>
 
         <FilterTab
           active={filters.category === null}
           onClick={() => setFilters({ category: null })}
         >
-          All
+          全部
         </FilterTab>
 
         {BOOKMARK_CATEGORY_PARAMS.map((category) => (

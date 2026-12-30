@@ -75,7 +75,7 @@ export function CopyButton({
         copy(text)
         onClick?.(e)
       }}
-      aria-label="Copy"
+      aria-label="复制"
       {...props}
     >
       <CopyStateIcon

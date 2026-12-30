@@ -18,7 +18,7 @@ import { PhoneItemLazy } from "./phone-item-lazy"
 export function Overview() {
   return (
     <Panel className="screen-line-bottom-none screen-line-top-none">
-      <h2 className="sr-only">Overview</h2>
+      <h2 className="sr-only">概览</h2>
 
       <PanelContent className="grid gap-x-4 gap-y-2.5 sm:grid-cols-2">
         {USER.jobs.map((job, index) => {
@@ -41,7 +41,7 @@ export function Overview() {
             <IntroItemContent>
               <IntroItemLink
                 href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(USER.address)}`}
-                aria-label={`Location: ${USER.address}`}
+                aria-label={`位置：${USER.address}`}
               >
                 {USER.address}
               </IntroItemLink>
@@ -59,7 +59,7 @@ export function Overview() {
             <IntroItemContent>
               <IntroItemLink
                 href={USER.website}
-                aria-label={`Personal website: ${urlToName(USER.website)}`}
+                aria-label={`个人网站：${urlToName(USER.website)}`}
               >
                 {urlToName(USER.website)}
               </IntroItemLink>

@@ -13,7 +13,7 @@ import {
 } from "@/components/ui/context-menu"
 import { toast } from "@/components/ui/toast"
 
-import { VictorMark, getMarkSVG, getWordmarkSVG } from "./victor-brand"
+import { getMarkSVG, getWordmarkSVG, VictorMark } from "./victor-brand"
 
 export function BrandContextMenu({ children }: { children: React.ReactNode }) {
   const { success } = useTiks()
@@ -25,7 +25,7 @@ export function BrandContextMenu({ children }: { children: React.ReactNode }) {
       <ContextMenuContent className="w-fit">
         <ContextMenuItem render={<a href="/" target="_blank" />}>
           <ArrowUpRight />
-          Open Link in New Tab
+          在新标签页打开
         </ContextMenuItem>
 
         <ContextMenuSeparator />
@@ -33,23 +33,23 @@ export function BrandContextMenu({ children }: { children: React.ReactNode }) {
         <ContextMenuItem
           onClick={() => {
             copyText(getMarkSVG())
-            toast.add({ type: "success", title: "Mark as SVG copied" })
+            toast.add({ type: "success", title: "标志 SVG 已复制" })
             success()
           }}
         >
           <VictorMark />
-          Copy Mark as SVG
+          复制标志为 SVG
         </ContextMenuItem>
 
         <ContextMenuItem
           onClick={() => {
             copyText(getWordmarkSVG())
-            toast.add({ type: "success", title: "Logotype as SVG copied" })
+            toast.add({ type: "success", title: "字标 SVG 已复制" })
             success()
           }}
         >
           <Type />
-          Copy Logotype as SVG
+          复制字标为 SVG
         </ContextMenuItem>
       </ContextMenuContent>
     </ContextMenu>

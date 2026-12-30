@@ -48,17 +48,17 @@ export function PostItem({
           {(post.metadata.new || post.metadata.updated) && (
             <span className="pointer-events-none ml-2 inline-block size-2 -translate-y-px rounded-full bg-info">
               <span className="sr-only">
-                {post.metadata.new ? " (New)" : " (Updated)"}
+                {post.metadata.new ? "（新）" : "（更新）"}
               </span>
             </span>
           )}
         </Heading>
 
         <dl>
-          <dt className="sr-only">Published on</dt>
+          <dt className="sr-only">发布于</dt>
           <dd className="text-sm text-muted-foreground">
             <time dateTime={new Date(post.metadata.createdAt).toISOString()}>
-              {format(new Date(post.metadata.createdAt), "d MMM yyyy")}
+              {format(new Date(post.metadata.createdAt), "yyyy年M月d日")}
             </time>
           </dd>
         </dl>

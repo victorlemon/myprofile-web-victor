@@ -11,7 +11,9 @@ export { MAIN_NAV, MOBILE_NAV } from "./navigation"
  * Change this when a custom domain is attached — the Vercel project URL is
  * only the default.
  */
-export const SITE_DOMAIN = new URL(process.env.NEXT_PUBLIC_APP_URL || "http://localhost:3000").hostname
+export const SITE_DOMAIN = new URL(
+  process.env.NEXT_PUBLIC_APP_URL || "http://localhost:3000"
+).hostname
 
 export const SITE_INFO = {
   name: USER.displayName,
@@ -22,7 +24,7 @@ export const SITE_INFO = {
 }
 
 export const LICENSE = {
-  name: "MIT License",
+  name: "MIT 许可证",
   url: "https://github.com/victorlemon/myprofile-web-victor/blob/main/LICENSE",
 }
 

@@ -40,7 +40,7 @@ export function EmailItem({ emailB64 }: EmailItemProps) {
       },
     })
     success()
-    toast.add({ type: "success", title: "Email copied" })
+    toast.add({ type: "success", title: "邮箱已复制" })
   })
 
   return (

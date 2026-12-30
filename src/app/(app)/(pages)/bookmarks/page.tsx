@@ -23,9 +23,8 @@ import {
   type BookmarkListEntry,
 } from "@/features/bookmark/types"
 
-const title = "Bookmarks"
-const description =
-  "Hand-picked articles, courses, books, and references worth your time."
+const title = "书签"
+const description = "精选文章、课程、书籍和参考资料。"
 
 const ogImage = `/og/simple?title=${encodeURIComponent(title)}&description=${encodeURIComponent(description)}`
 
@@ -93,11 +92,11 @@ export default function Page() {
       <JsonLdScript
         data={jsonLdBreadcrumbList([
           {
-            name: "Home",
+            name: "首页",
             href: "/",
           },
           {
-            name: "Bookmarks",
+            name: "书签",
             href: "/bookmarks",
           },
         ])}
@@ -105,10 +104,10 @@ export default function Page() {
 
       <div className="min-h-svh">
         <PageHeading>
-          <PageHeadingTagline>Bookmarks</PageHeadingTagline>
-          <PageHeadingTitle>Things worth your time.</PageHeadingTitle>
+          <PageHeadingTagline>书签</PageHeadingTagline>
+          <PageHeadingTitle>值得花时间的内容。</PageHeadingTitle>
           <PageHeadingDescription>
-            Hand-picked articles, courses, books, and references.
+            精选文章、课程、书籍和参考资料。
           </PageHeadingDescription>
         </PageHeading>
 
