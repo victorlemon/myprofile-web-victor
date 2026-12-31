@@ -39,7 +39,7 @@ export function SpinPhone() {
     >
       {/* Perspective on the section, tilt on a wrapper: the float animation
           owns the phone's own transform, so it must sit inside the tilt. */}
-      <div className="relative mx-auto w-fit px-4 py-8 perspective-[1600px] sm:py-10">
+      <div className="relative mx-auto w-full max-w-88 px-3 py-6 perspective-[1600px] sm:max-w-108 sm:px-4 sm:py-9">
         <div
           aria-hidden
           className="pointer-events-none absolute inset-0 -z-10 bg-[linear-gradient(to_right,var(--line)_1px,transparent_1px),linear-gradient(to_bottom,var(--line)_1px,transparent_1px)] mask-[radial-gradient(ellipse_at_center,black_20%,transparent_72%)] bg-size-[32px_32px] opacity-40"
@@ -49,11 +49,11 @@ export function SpinPhone() {
           className="pointer-events-none absolute top-1/2 left-1/2 -z-10 size-72 -translate-1/2 rounded-full bg-blue-500/15 blur-3xl"
         />
 
-        <div className="transform-[rotateY(-14deg)_rotateX(9deg)]">
+        <div className="transform-[rotateY(-10deg)_rotateX(6deg)]">
           {/* The screen keeps a 16:9 face so the game fills it edge to edge;
               the ~3px bezel is absorbed by the 1.76 outer ratio. */}
-          <div className="phone-float relative aspect-[1.76] w-96 rounded-[2.4rem] bg-linear-to-br from-zinc-400 via-zinc-800 to-zinc-600 p-[0.2rem] shadow-[0_44px_80px_-34px_rgba(15,23,42,0.6),0_24px_48px_-26px_rgba(15,23,42,0.45)] sm:w-108">
-            <div className="@container-size relative size-full overflow-hidden rounded-[2.2rem] bg-[#0c0f16] ring-1 ring-black/60">
+          <div className="phone-float relative aspect-[1.76] w-full rounded-4xl bg-linear-to-br from-zinc-400 via-zinc-800 to-zinc-600 p-[0.18rem] shadow-[0_34px_64px_-30px_rgba(15,23,42,0.62),0_18px_38px_-24px_rgba(15,23,42,0.45)] sm:rounded-[2.4rem] sm:p-[0.2rem] sm:shadow-[0_44px_80px_-34px_rgba(15,23,42,0.6),0_24px_48px_-26px_rgba(15,23,42,0.45)]">
+            <div className="@container-size relative size-full overflow-hidden rounded-[1.82rem] bg-[#0c0f16] ring-1 ring-black/60 sm:rounded-[2.2rem]">
               <iframe
                 src="/games/spin-sunset-rally.html"
                 title="手机中运行的 SPIN 落日对决"
@@ -110,16 +110,13 @@ export function SpinPhone() {
                   style={{ height: "1cqh", width: "24cqh" }}
                 />
               </div>
-              <div className="phone-glare pointer-events-none absolute inset-0 z-20 rounded-[2.2rem]" />
+              <div className="phone-glare pointer-events-none absolute inset-0 z-20 rounded-[1.82rem] sm:rounded-[2.2rem]" />
             </div>
           </div>
         </div>
       </div>
 
-      <figcaption className="relative flex items-center justify-between gap-3 border-t border-dashed border-line px-4 py-2.5 font-mono text-[11px] tracking-wide text-muted-foreground sm:px-6">
-        <span>手机端</span>
-        <span aria-hidden>844 × 475</span>
-      </figcaption>
+      <figcaption className="sr-only">手机端展示</figcaption>
     </figure>
   )
 }
