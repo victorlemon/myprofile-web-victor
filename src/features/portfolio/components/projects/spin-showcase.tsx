@@ -14,7 +14,6 @@ export function SpinShowcase({
 }) {
   return (
     <article id="rally-spin" className="scroll-mt-(--header-height)">
-      <SpinPhone />
       <div className="p-4 sm:p-6">
         <div className="flex items-center gap-3">
           <h3 className="text-2xl font-bold tracking-tight">{title}</h3>
@@ -47,6 +46,7 @@ export function SpinShowcase({
           </Link>
         </div>
       </div>
+      <SpinPhone />
     </article>
   )
 }
