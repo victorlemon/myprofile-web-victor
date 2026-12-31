@@ -103,18 +103,8 @@ function computeClock(timeZone: string) {
   const hour = parseInt(time, 10)
   const minute = parseInt(time.slice(3), 10)
 
-  // tz offset = (tz wall-clock instant) − (UTC wall-clock instant), each read
-  // back as a local Date. In minutes, positive = east of UTC.
-  const viewerOffset = -now.getTimezoneOffset()
-  const targetOffset =
-    (new Date(now.toLocaleString("en-US", { timeZone })).getTime() -
-      new Date(now.toLocaleString("en-US", { timeZone: "UTC" })).getTime()) /
-    60000
-  const hoursDiff = Math.abs(targetOffset - viewerOffset) / 60
-  const diff =
-    hoursDiff < 1
-      ? " // 与本地相同"
-      : ` // 比本地${targetOffset > viewerOffset ? "快" : "慢"} ${Math.floor(hoursDiff)} 小时`
+  // The time is shown as a plain clock; the local/offset annotation was removed.
+  const diff = ""
 
   return { time, hour, minute, diff }
 }

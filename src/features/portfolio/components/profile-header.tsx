@@ -8,7 +8,7 @@ import { PronounceMyName } from "./pronounce-my-name"
 export function ProfileHeader() {
   return (
     <div className="screen-line-bottom grid grid-cols-[auto_1fr] grid-rows-[1fr_auto] overflow-y-clip border-x screen-line-bottom-border after:z-1">
-      <figure className="relative col-span-2 p-2 sm:col-span-1 sm:col-start-2 sm:p-4">
+      <figure className="relative col-span-2 p-2 sm:col-span-1 sm:col-start-2 sm:p-4 [&>svg]:h-20 [&>svg]:max-h-20 sm:[&>svg]:h-auto sm:[&>svg]:max-h-none">
         <VictorMarkSolid />
 
         {/* w-36 needs ~1088px before the gutter can hold it without clipping,
@@ -59,7 +59,7 @@ export function ProfileHeader() {
       <div className="flex flex-col">
         <div className="z-1 mt-auto border-t border-line">
           <div className="flex -translate-x-px items-center gap-2 pl-4">
-            <h1 className="-translate-y-px text-[2rem]/none font-medium tracking-tight">
+            <h1 className="-translate-y-px font-handwritten text-[2.5rem]/none font-medium tracking-tight">
               {USER.displayName}
             </h1>
 
